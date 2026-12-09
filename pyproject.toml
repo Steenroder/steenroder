@@ -1,0 +1,136 @@
+[build-system]
+requires = ["scikit-build-core>=0.11", "nanobind>=2.0"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "steenroder"
+version = "1.0.0rc1"
+description = "Persistence Steenrod barcodes of filtered simplicial complexes"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Umberto Lupo" },
+    { name = "Anibal M. Medina-Mardones" },
+    { name = "Guillaume Tauzin" },
+]
+maintainers = [
+    { name = "Anibal M. Medina-Mardones", email = "steenroder@gmail.com" },
+]
+keywords = [
+    "topological data analysis",
+    "persistent homology",
+    "persistent cohomology",
+    "Steenrod squares",
+    "persistence Steenrod modules",
+    "persistence Steenrod barcodes",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: C++",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: Implementation :: CPython",
+]
+dependencies = ["numpy>=1.23"]
+
+[project.optional-dependencies]
+# GUDHI is optional: it is needed only by rips_barcodes(), and to build the
+# simplex trees that barcodes() accepts.
+gudhi = ["gudhi"]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/Steenroder/steenroder"
+Source = "https://github.com/Steenroder/steenroder"
+Issues = "https://github.com/Steenroder/steenroder/issues"
+Paper = "https://doi.org/10.1007/s41468-022-00093-7"
+
+[tool.scikit-build]
+cmake.version = ">=3.26"
+cmake.build-type = "Release"
+
+# The Python package lives in src/steenroder/ (so that the source tree never
+# shadows an installed copy); CMake installs the compiled
+# extension next to it.
+wheel.packages = ["src/steenroder"]
+
+# Build against the CPython stable ABI where nanobind supports it (3.12+).
+# One wheel per platform then serves CPython 3.12 and every later version;
+# 3.10 and 3.11 get version-specific wheels.
+wheel.py-api = "cp312"
+
+# The sdist holds what a build needs, the tests that a wheel is checked with,
+# and the files a reader expects (README, LICENSE, CITATION.cff, CHANGELOG).
+sdist.include = [
+    "/include", "/shim", "/src", "/CMakeLists.txt",
+    "/tests/conftest.py", "/tests/test_package.py",
+    "/tests/test_barcodes_providers.py", "/tests/test_simplex_tree_input.py",
+    "/tests/test_preprocessing.py", "/CITATION.cff", "/CHANGELOG.md",
+]
+sdist.exclude = [
+    ".DS_Store", ".gitignore", ".github", "/build", "/build-*", "/.venv",
+    "/dist", "/wheelhouse", "/benchmarks", "/docs", "/tools",
+    "/tests/gudhi", "/tests/*.cpp", "/tests/CMakeLists.txt",
+    "/tests/test_reference.py", "/tests/test_cyclooctane.py",
+]
+
+# Serial by default.  To build with TBB:
+#   pip install . --config-settings=cmake.define.STEENRODER_USE_TBB=ON
+[tool.scikit-build.cmake.define]
+BUILD_PYTHON_EXT = "ON"
+BUILD_TESTS = "OFF"
+BUILD_GUDHI_TESTS = "OFF"
+BUILD_BENCHMARKS = "OFF"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# ── Wheels ────────────────────────────────────────────────────────────────────
+# Built by .github/workflows/wheels.yml.  The wheels are serial (no TBB): a
+# portable parallel wheel would have to bundle or depend on a TBB runtime on
+# every platform, which is left for a later release.  Building from source
+# with STEENRODER_USE_TBB=ON remains possible (see above).
+[tool.cibuildwheel]
+# CPython 3.10 and 3.11 get their own wheels.  The 3.12 wheel uses the stable
+# ABI; it is reused, and tested again, for 3.13 and 3.14.
+build = "cp310-* cp311-* cp312-* cp313-* cp314-*"
+build-frontend = "build"
+test-requires = ["pytest>=7"]
+# The cases that need nothing but the package and NumPy.  Those that use GUDHI
+# are skipped when it is not installed.
+test-command = [
+    "python -m pytest -p no:cacheprovider {project}/tests/test_package.py {project}/tests/test_barcodes_providers.py {project}/tests/test_simplex_tree_input.py {project}/tests/test_preprocessing.py",
+]
+
+# The oldest supported NumPy, tested on one platform: the CPython 3.10
+# manylinux wheel for x86_64 (NumPy 1.23 has no wheels for CPython 3.12 or
+# later).  Every other wheel is tested with the newest NumPy.
+[[tool.cibuildwheel.overrides]]
+select = "cp310-manylinux_x86_64"
+test-requires = ["pytest>=7", "numpy==1.23.*"]
+
+[tool.cibuildwheel.linux]
+archs = ["native"]      # x86_64 and aarch64, each on a runner of its own
+
+[tool.cibuildwheel.macos]
+archs = ["native"]      # arm64 and x86_64, each on a runner of its own
+# nanobind and the C++17 library features in use need macOS 10.14 on x86_64
+# (arm64 wheels start at 11.0 in any case).
+environment = { MACOSX_DEPLOYMENT_TARGET = "10.14" }
+
+[tool.cibuildwheel.windows]
+archs = ["AMD64"]

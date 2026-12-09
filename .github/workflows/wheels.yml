@@ -1,0 +1,103 @@
+# Build the sdist and the wheels of the steenroder package.
+#
+#   pull request, tag "v*", push to the branch "main"
+#                            build and test; the files are kept as artifacts
+#   manual run               the same, then upload to TestPyPI or PyPI
+#
+# Nothing is ever uploaded by a pull request, a tag or a push: the publish job
+# runs only when the workflow is started by hand.  It uses PyPI trusted publishing
+# (no token is stored): the project on PyPI/TestPyPI must list this
+# repository, this workflow file and the environment named below as a
+# trusted publisher.
+#
+# The wheels are configured in pyproject.toml ([tool.cibuildwheel]).
+
+name: wheels
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: Where to upload the built files
+        type: choice
+        options: [testpypi, pypi]
+        default: testpypi
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wheels-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sdist:
+    name: sdist
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the sdist
+        run: |
+          python -m pip install build twine
+          python -m build --sdist
+          python -m twine check --strict dist/*
+      - name: Build and test a wheel from the sdist
+        run: |
+          python -m pip wheel --no-deps -w from-sdist dist/*.tar.gz
+          python -m pip install from-sdist/*.whl "pytest>=7"
+          mkdir unpacked && tar -xzf dist/*.tar.gz -C unpacked --strip-components=1
+          cd unpacked/tests && python -m pytest -p no:cacheprovider
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-sdist
+          path: dist/*.tar.gz
+
+  wheels:
+    name: wheels (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest       # Linux x86_64: manylinux and musllinux
+          - ubuntu-24.04-arm    # Linux aarch64: manylinux and musllinux
+          - macos-15            # macOS arm64
+          - macos-15-intel      # macOS x86_64
+          - windows-latest      # Windows AMD64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pypa/cibuildwheel@v4.3.5
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-wheels-${{ matrix.os }}
+          path: wheelhouse/*.whl
+
+  publish:
+    name: publish to ${{ inputs.repository }}
+    if: github.event_name == 'workflow_dispatch'
+    needs: [sdist, wheels]
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.repository }}
+    permissions:
+      id-token: write           # trusted publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*
+          path: dist
+          merge-multiple: true
+      - name: Upload to TestPyPI
+        if: inputs.repository == 'testpypi'
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+      - name: Upload to PyPI
+        if: inputs.repository == 'pypi'
+        uses: pypa/gh-action-pypi-publish@release/v1

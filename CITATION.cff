@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+title: "steenroder: persistence Steenrod barcodes"
+message: >-
+  If you use this software, please cite the article that introduces
+  persistence Steenrod barcodes (preferred citation) and the article with the
+  formulas the computation of Steenrod squares relies on (see references).
+type: software
+authors:
+  - family-names: Lupo
+    given-names: Umberto
+  - family-names: Medina-Mardones
+    given-names: Anibal M.
+  - family-names: Tauzin
+    given-names: Guillaume
+license: MIT
+repository-code: "https://github.com/Steenroder/steenroder"
+keywords:
+  - topological data analysis
+  - persistent homology
+  - Steenrod squares
+  - persistence Steenrod barcodes
+preferred-citation:
+  type: article
+  title: "Persistence Steenrod modules"
+  authors:
+    - family-names: Lupo
+      given-names: Umberto
+    - family-names: Medina-Mardones
+      given-names: Anibal M.
+    - family-names: Tauzin
+      given-names: Guillaume
+  journal: "Journal of Applied and Computational Topology"
+  volume: 6
+  issue: 4
+  start: 507
+  end: 537
+  year: 2022
+  doi: "10.1007/s41468-022-00093-7"
+  url: "https://doi.org/10.1007/s41468-022-00093-7"
+references:
+  - type: article
+    title: "New formulas for cup-i products and fast computation of Steenrod squares"
+    authors:
+      - family-names: Medina-Mardones
+        given-names: Anibal M.
+    journal: "Computational Geometry"
+    volume: 109
+    start: 101921
+    year: 2023
+    doi: "10.1016/j.comgeo.2022.101921"
+    url: "https://doi.org/10.1016/j.comgeo.2022.101921"
