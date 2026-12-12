@@ -247,7 +247,7 @@ cpp/
 ├── src/bindings.cpp       nanobind module of the Python package
 ├── src/steenroder/        the Python package
 ├── tests/                 Catch2 (C++), Boost (GUDHI's own test) and pytest
-├── benchmarks/
+├── benchmarks/            timing programs; compare_with_0_1_0.py times 1.0 against 0.1.0
 └── tools/sync_gudhi.sh    keeps include/gudhi and the GUDHI tree identical
 ```
 
