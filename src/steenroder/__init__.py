@@ -144,9 +144,10 @@ def barcodes(k, filtration, filtration_values=None, *, absolute=False,
         convention (see Returns).  If ``True``, return them in the
         absolute-cohomology convention: finite bars move one dimension down
         and essential bars stay in place; the stored values do not change.
-        The conversion is guaranteed only when the ordinary barcode has no
-        essential bars in degrees ``1..max_dim`` (the duality condition);
-        otherwise a ``UserWarning`` is emitted.
+        For the Steenrod barcode the conversion is guaranteed only when the
+        ordinary barcode has no essential bars in degrees ``1..max_dim``
+        (the duality condition); otherwise a ``UserWarning`` names the
+        degrees where it fails.
 
     max_dim : int or None, default None
         Largest dimension returned.  ``None`` returns every dimension of the
@@ -163,7 +164,9 @@ def barcodes(k, filtration, filtration_values=None, *, absolute=False,
     -------
     ordinary, steenrod : pair of pairs
         Each of the two barcodes is a pair ``(finites, infinites)`` of lists
-        indexed by dimension.
+        indexed by cohomological degree.  In the Steenrod barcode the degree
+        is that of the image: degree ``d`` holds the bars of the classes
+        Sq^k(x) with x of degree ``d - k``.
 
         ``finites[d]`` is a float array of shape ``(n_bars, 2)``.  Each row
         ``(a, b)`` with ``a < b`` is a finite bar, encoding the interval
@@ -189,8 +192,9 @@ def barcodes(k, filtration, filtration_values=None, *, absolute=False,
 
     Notes
     -----
-    The output has the same format and conventions as
-    ``gudhi.SimplexTree.compute_steenrod_barcodes``.
+    The output has the same format and conventions as the method
+    ``SimplexTree.compute_steenrod_barcodes`` proposed for GUDHI (pull
+    request 1332), which no GUDHI release has yet.
 
     Examples
     --------
@@ -325,7 +329,8 @@ def rips_barcodes(k, points=None, *, distance_matrix=None,
         degree ``d`` are exact only when the complex contains its
         ``(d + 1)``-simplices, so use ``max_dimension = d + 1`` to study
         degree ``d``.  The number of simplices grows quickly with
-        ``max_dimension`` and ``max_edge_length``.
+        ``max_dimension`` and ``max_edge_length``.  Not to be confused with
+        ``max_dim``, which only truncates the output.
 
     collapse_edges : bool, default True
         Simplify the 1-skeleton by edge collapse (GUDHI's

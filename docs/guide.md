@@ -1,4 +1,4 @@
-# steenroder — guide
+# C++ guide
 
 This guide describes the C++ library and how the Python package sits on top
 of it. For installation and the Python API see [`../README.md`](../README.md).
@@ -15,6 +15,7 @@ of it. For installation and the Python API see [`../README.md`](../README.md).
 8. [Parallelism](#8-parallelism)
 9. [The Python package](#9-the-python-package)
 10. [Working with the GUDHI tree](#10-working-with-the-gudhi-tree)
+11. [Relation to GUDHI](#11-relation-to-gudhi)
 
 ---
 
@@ -87,7 +88,9 @@ contain NaN or decrease. This is what the Python package calls.
 auto fbd = steenroder::make_filtration_from_top({{0,1,2}, {1,2,3}});
 ```
 
-All faces are generated and ordered by (dimension, lexicographic).
+All faces are generated and ordered by (dimension, lexicographic). The Python
+constructors use the colexicographic order instead, so the two give different
+filtrations of the same complex.
 
 **From a simplex tree** (`steenroder/from_simplex_tree.hpp`):
 
@@ -234,6 +237,10 @@ tools/sync_gudhi.sh --check          # exit 1 and print a diff if the trees diff
 tools/sync_gudhi.sh --push-to-gudhi  # copy this repository → GUDHI tree, files only
 ```
 
+The path of the GUDHI tree may be given as an argument; it defaults to
+`$GUDHI_TREE`, then `../gudhi-devel`. The script never runs git. `shim/` is
+not synced.
+
 A change to a canonical header is complete when the Catch2 tests and the
 Boost test pass here, `--push-to-gudhi` has been run, and GUDHI's own
 `ctest -R Steenrod` and Python tests pass in the GUDHI build. Inside these
@@ -244,3 +251,29 @@ The GUDHI-side Python interface
 (`src/python/include/python_interfaces/Steenrod_barcode_interface.h`) is not
 synced: it depends on `Simplex_tree` and on GUDHI's numpy utilities, and only
 walks the tree and wraps the output of `barcode_values*()`.
+
+## 11. Relation to GUDHI
+
+- **Same code.** The algorithm is proposed for inclusion in GUDHI as the
+  `Steenrod_persistence` module
+  ([pull request 1332](https://github.com/GUDHI/gudhi-devel/pull/1332)). This
+  package and that pull request share the same C++ headers
+  (`include/gudhi/Steenrod_*.h`); `tools/sync_gudhi.sh` keeps the two copies
+  identical, file for file.
+- **Same output.** The output format and the conventions of section 7 are
+  those of the method proposed there,
+  `SimplexTree.compute_steenrod_barcodes`. On the same simplex tree the two
+  return equal arrays; the test suite checks this whenever a GUDHI build with
+  the method is importable.
+- **No dependence on the pull request.** This package works with the GUDHI
+  releases on PyPI, which do not have that method, and without GUDHI
+  altogether. It uses GUDHI's public interface only: `get_filtration()` of a
+  simplex tree and, in `rips_barcodes`, `RipsComplex`, `collapse_edges()`
+  and `expansion()`.
+- **If the method lands in GUDHI.** Nothing has to change. With a GUDHI
+  release that has it, `simplex_tree.compute_steenrod_barcodes(k, ...)` and
+  `steenroder.barcodes(k, simplex_tree, ...)` are interchangeable, with the
+  same keyword arguments and the same result; code that only uses simplex
+  trees can then drop this package if one dependency fewer is preferred. This
+  package remains the way to compute from a plain list of simplices, without
+  GUDHI, or with a GUDHI release older than the method.

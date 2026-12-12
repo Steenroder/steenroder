@@ -7,6 +7,15 @@ persistence barcode and the Sq^k Steenrod barcode, both with coefficients in
 GF(2). The Steenrod barcode records how the Steenrod squares act on persistent
 cohomology; it can tell apart filtrations that ordinary persistence cannot.
 
+Ordinary persistence counts, at each scale, the independent classes in each
+degree. The Steenrod square Sq^k sends a class of degree n to a class of
+degree n + k, and a bar of the Sq^k barcode in degree d spans the scales at
+which some class of degree d is Sq^k of a class of degree d - k. Spaces with
+the same Betti numbers can differ here: the torus and the Klein bottle both
+have mod 2 Betti numbers 1, 2, 1, but Sq^1 from degree 1 to degree 2 is zero
+for the torus and non-zero for the Klein bottle. A long Sq^1 bar in degree 2
+thus points to a Klein bottle; the cyclo-octane notebook does this on data.
+
 Based on:
 
 > U. Lupo, A. M. Medina-Mardones, G. Tauzin, *Persistence Steenrod modules*,
@@ -26,22 +35,26 @@ which builds the complexes, but does not depend on it.
 
 ### Installation
 
-```bash
-pip install steenroder            # NumPy (1.23 or later) is the only dependency
-pip install steenroder[gudhi]     # also installs GUDHI
-```
-
-Version 1.0 is not on PyPI yet (PyPI holds 0.1.0, the original Numba
-implementation). Until it is, install from a checkout of this repository:
+Version 1.0 is not on PyPI yet: `pip install steenroder` still installs
+0.1.0, the original Numba implementation, whose interface is different. Until
+the release, install from source:
 
 ```bash
-pip install .
+git clone https://github.com/Steenroder/steenroder
+pip install ./steenroder
 ```
 
 A build from source needs a C++17 compiler and CMake ≥ 3.26; it uses
 scikit-build-core and nanobind. GUDHI is not needed at build time.
 
-Wheels are provided for CPython 3.10 and later on Linux (x86_64 and aarch64,
+After the release:
+
+```bash
+pip install steenroder            # NumPy (1.23 or later) is the only dependency
+pip install steenroder[gudhi]     # also installs GUDHI
+```
+
+Wheels will be provided for CPython 3.10 to 3.14 on Linux (x86_64 and aarch64,
 glibc and musl), macOS (arm64 and x86_64) and Windows (AMD64). **The wheels
 are serial.** The parallel code path uses
 [TBB](https://github.com/uxlfoundation/oneTBB), and a portable parallel wheel
@@ -80,8 +93,10 @@ built by hand):
 
 ```python
 import gudhi
+import numpy as np
 import steenroder
 
+points = np.random.default_rng(0).random((40, 3))
 simplex_tree = gudhi.RipsComplex(points=points, max_edge_length=1.5) \
                     .create_simplex_tree(max_dimension=3)
 
@@ -111,7 +126,7 @@ interest.
 | `filtration_values` | For a list of simplices: one non-decreasing value per simplex. If omitted, the position of each simplex is its value. Must not be given with a simplex tree, which carries its own values. |
 | `absolute` | `False` (default): relative-cohomology convention. `True`: absolute convention. |
 | `max_dim` | Largest dimension returned. Only the output is truncated, never the complex. |
-| `n_jobs` | Maximum number of threads in a TBB build; ignored in a serial build. |
+| `n_jobs` | Maximum number of threads in a TBB build; ignored in a serial build, such as the wheels. |
 
 Bars with equal endpoints are discarded. Invalid input raises `ValueError`
 with the position of the offending simplex or value.
@@ -155,7 +170,9 @@ ordinary, steenrod = barcodes(1, wedge(sphere(1), suspension(sphere(1))))
 ### Output
 
 Every function returns `(ordinary, steenrod)`. Each barcode is a pair
-`(finites, infinites)` of lists indexed by dimension:
+`(finites, infinites)` of lists indexed by cohomological degree. In the
+Steenrod barcode the degree is that of the image: `steenrod` in degree `d`
+holds the bars of the classes Sq^k(x) with x of degree `d - k`.
 
 - `finites[d]` is a float array of shape `(n_bars, 2)`; a row `(a, b)`, with
   `a < b`, is the bar `[a, b)`.
@@ -164,35 +181,21 @@ Every function returns `(ordinary, steenrod)`. Each barcode is a pair
 
 In the relative convention (default) an essential bar is `[-inf, a)`. With
 `absolute=True` finite bars move one dimension down, essential bars stay in
-place and read `[a, +inf)`; the stored numbers do not change. The absolute
-reading is guaranteed only when the ordinary barcode has no essential bars in
-degrees `1..max_dim`; otherwise a `UserWarning` is emitted.
+place and read `[a, +inf)`; the stored numbers do not change. For the
+ordinary barcode the two conventions are equivalent, and the absolute one is
+the usual persistent homology barcode (de Silva, Morozov, Vejdemo-Johansson,
+*Dualities in persistent (co)homology*, 2011). For the Steenrod barcode they
+are equivalent only in the degrees where the relative ordinary barcode has no
+essential bar (*Persistence Steenrod modules*, Section 4.2). A `UserWarning`
+names the degrees in `1..max_dim` where this fails; there the bars returned
+with `absolute=True` need not be the Steenrod barcode of absolute cohomology.
 
 ### Relation to GUDHI
 
-- **Same code.** The algorithm is proposed for inclusion in GUDHI as the
-  `Steenrod_persistence` module
-  ([pull request 1332](https://github.com/GUDHI/gudhi-devel/pull/1332)). This
-  package and that pull request share the same C++ headers
-  (`include/gudhi/Steenrod_*.h`); `tools/sync_gudhi.sh` keeps the two copies
-  identical, file for file.
-- **Same output.** The output format and the conventions described above are
-  those of the method proposed there,
-  `SimplexTree.compute_steenrod_barcodes`. On the same simplex tree the two
-  return equal arrays; the test suite checks this whenever a GUDHI build with
-  the method is importable.
-- **No dependence on the pull request.** This package works with the GUDHI
-  releases on PyPI, which do not have that method, and without GUDHI
-  altogether. It uses GUDHI's public interface only: `get_filtration()` of a
-  simplex tree and, in `rips_barcodes`, `RipsComplex`, `collapse_edges()`
-  and `expansion()`.
-- **If the method lands in GUDHI.** Nothing has to change. With a GUDHI
-  release that has it, `simplex_tree.compute_steenrod_barcodes(k, ...)` and
-  `steenroder.barcodes(k, simplex_tree, ...)` are interchangeable, with the
-  same keyword arguments and the same result; code that only uses simplex
-  trees can then drop this package if one dependency fewer is preferred. This
-  package remains the way to compute from a plain list of simplices, without
-  GUDHI, or with a GUDHI release older than the method.
+The same C++ headers are proposed for inclusion in GUDHI
+([pull request 1332](https://github.com/GUDHI/gudhi-devel/pull/1332)). This
+package does not depend on that pull request: it works with the GUDHI releases
+on PyPI and without GUDHI. See section 11 of [`docs/guide.md`](docs/guide.md).
 
 ### Relation to steenroder 0.1.0
 
@@ -216,6 +219,10 @@ The keywords and argument orders of 0.1.0 that 1.0 no longer accepts raise
 different bars without notice. `CHANGELOG.md` has the full list and the
 corresponding 1.0 calls. Code that has to keep working unchanged can pin
 `pip install "steenroder<1"`.
+
+### License
+
+MIT; see `LICENSE`.
 
 ### Citing
 
@@ -304,19 +311,6 @@ call.
 `barcode_values()` and `barcode_values_absolute()` in
 `gudhi/Steenrod_barcode_values.h` return the same bars as filtration values,
 split into finite and essential bars. See `docs/guide.md` in the repository.
-
-### Keeping the headers in step with GUDHI
-
-`include/gudhi/Steenrod_*.h` and `tests/gudhi/test_steenrod_barcode.cpp` are
-the canonical copies; the GUDHI tree holds identical files.
-
-```bash
-tools/sync_gudhi.sh --check          [path/to/gudhi-devel]   # diff, exit 1 if they differ
-tools/sync_gudhi.sh --push-to-gudhi  [path/to/gudhi-devel]   # copy this repository → GUDHI
-```
-
-The path defaults to `$GUDHI_TREE`, then `../gudhi-devel`. The script only
-copies files; it never runs git. `shim/` is not synced.
 
 ### Python tests
 
