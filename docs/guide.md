@@ -14,8 +14,6 @@ of it. For installation and the Python API see [`../README.md`](../README.md).
 7. [Conventions](#7-conventions)
 8. [Parallelism](#8-parallelism)
 9. [The Python package](#9-the-python-package)
-10. [Working with the GUDHI tree](#10-working-with-the-gudhi-tree)
-11. [Relation to GUDHI](#11-relation-to-gudhi)
 
 ---
 
@@ -37,17 +35,16 @@ index-parity condition holds.
 
 | Path | Content |
 |---|---|
-| `include/gudhi/Steenrod_*.h` | The algorithm. Identical to the headers of GUDHI's `Steenrod_persistence` module. Namespace `Gudhi::steenrod_persistence`. |
-| `shim/gudhi/Debug_utils.h` | Stand-in for GUDHI's `Debug_utils.h` (only `GUDHI_CHECK`), so the headers compile without GUDHI. |
-| `include/steenroder/*.hpp` | Standalone helpers that build filtrations. Namespace `steenroder`. They use the canonical types and contain no part of the algorithm. |
+| `include/steenroder/Steenrod_*.h` | The algorithm. |
+| `include/steenroder/*.hpp` | Helpers that build filtrations. They contain no part of the algorithm. |
 | `src/bindings.cpp`, `src/steenroder/` | The Python package. |
 
-Add `include/` and `shim/` to the include path; with CMake, link
-`steenroder_core`.
+Everything is in namespace `steenroder`. Add `include/` to the include path;
+with CMake, link `steenroder_core`.
 
 ## 3. Types and the filtration
 
-From `gudhi/Steenrod_types.h` and `gudhi/Steenrod_reduction.h`:
+From `Steenrod_types.h` and `Steenrod_reduction.h`:
 
 ```cpp
 using Index   = int32_t;
@@ -100,14 +97,14 @@ auto r = steenroder::from_simplex_tree(st);   // r.fbd, r.filtration_values
 
 `st` may be a `Gudhi::Simplex_tree<>` or any type with
 `filtration_simplex_range()`, `dimension(sh)`, `simplex_vertex_range(sh)` and
-`filtration(sh)`. No GUDHI header is included.
+`filtration(sh)`.
 
 ## 5. The pipeline
 
 The computation has four stages; each is also callable on its own. The class
-`Steenrod_persistence` (`gudhi/Steenrod_persistence.h`) runs the first two at
+`Steenrod_persistence` (`Steenrod_persistence.h`) runs the first two at
 construction and the last two in `steenrod_barcode(k)`; `barcodes()` in
-`gudhi/Steenrod_barcode.h` is one construction followed by one such call.
+`Steenrod_barcode.h` is one construction followed by one such call.
 
 | Stage | Function | Header |
 |---|---|---|
@@ -130,7 +127,7 @@ Barcodes_result barcodes(int k,
   dropped.
 - `maxdim` caps the reduction. Degree `maxdim` itself is then unreliable
   (nothing above it was processed); `barcode_values()` below handles this.
-- A negative `k` is checked with `GUDHI_CHECK`, that is, in Debug builds only.
+- A negative `k` is checked with `STEENRODER_CHECK`, that is, in Debug builds only.
   `barcode_values()` checks it in every build.
 - A `k` above the top dimension gives an empty Steenrod barcode, with one
   entry per dimension like any other.
@@ -139,7 +136,7 @@ To compute several Steenrod squares of one filtration, use the class: the
 reduction, which does not depend on `k`, is then done once.
 
 ```cpp
-#include <gudhi/Steenrod_persistence.h>
+#include <steenroder/Steenrod_persistence.h>
 
 Steenrod_persistence persistence(std::move(fbd));           // or (fbd, values), each with an optional maxdim
 const BarcodeByDim& ordinary = persistence.ordinary_barcode();
@@ -160,9 +157,8 @@ section and the Python package compute one `k` per call.
 
 ## 6. Barcodes in filtration values
 
-`gudhi/Steenrod_barcode_values.h` turns index bars into values and applies
-the conventions. It is what both the GUDHI Python interface and this
-package's module call.
+`Steenrod_barcode_values.h` turns index bars into values and applies the
+conventions. The Python module calls it.
 
 ```cpp
 struct Barcode_values {
@@ -201,13 +197,13 @@ degrees `1..max_dim` (the duality condition).
 
 ## 8. Parallelism
 
-TBB is the only parallel backend. Defining `GUDHI_USE_TBB`
+TBB is the only parallel backend. Defining `STEENRODER_USE_TBB`
 (`-DSTEENRODER_USE_TBB=ON` with CMake) parallelises the Sq^k stage over
 representatives and the Steenrod reduction over dimensions.
 `Steenrod_persistence::steenrod_barcode()`, and through it `barcodes()` and
 the `barcode_values*()` functions, run inside a `tbb::task_arena` of `n_jobs`
 threads (`-1`: the TBB default). The individual stage functions ignore
-`n_jobs`. Without `GUDHI_USE_TBB` everything is serial and `n_jobs` is
+`n_jobs`. Without `STEENRODER_USE_TBB` everything is serial and `n_jobs` is
 ignored.
 
 Results do not depend on the number of threads.
@@ -226,54 +222,3 @@ Results do not depend on the number of threads.
 `src/steenroder/__init__.py` checks `k` and `max_dim`, normalises the input,
 emits the duality warning and returns `(ordinary, steenrod)`.
 `steenroder._ext.use_tbb` tells whether the module was built with TBB.
-
-## 10. Working with the GUDHI tree
-
-The files in `include/gudhi/` and `tests/gudhi/test_steenrod_barcode.cpp` are
-edited here and copied to GUDHI:
-
-```bash
-tools/sync_gudhi.sh --check          # exit 1 and print a diff if the trees differ
-tools/sync_gudhi.sh --push-to-gudhi  # copy this repository → GUDHI tree, files only
-```
-
-The path of the GUDHI tree may be given as an argument; it defaults to
-`$GUDHI_TREE`, then `../gudhi-devel`. The script never runs git. `shim/` is
-not synced.
-
-A change to a canonical header is complete when the Catch2 tests and the
-Boost test pass here, `--push-to-gudhi` has been run, and GUDHI's own
-`ctest -R Steenrod` and Python tests pass in the GUDHI build. Inside these
-headers follow GUDHI's conventions: `GUDHI_CHECK` for debug checks, TBB under
-`#ifdef GUDHI_USE_TBB`, Doxygen comments with `\ingroup steenrod_persistence`.
-
-The GUDHI-side Python interface
-(`src/python/include/python_interfaces/Steenrod_barcode_interface.h`) is not
-synced: it depends on `Simplex_tree` and on GUDHI's numpy utilities, and only
-walks the tree and wraps the output of `barcode_values*()`.
-
-## 11. Relation to GUDHI
-
-- **Same code.** The algorithm is proposed for inclusion in GUDHI as the
-  `Steenrod_persistence` module
-  ([pull request 1332](https://github.com/GUDHI/gudhi-devel/pull/1332)). This
-  package and that pull request share the same C++ headers
-  (`include/gudhi/Steenrod_*.h`); `tools/sync_gudhi.sh` keeps the two copies
-  identical, file for file.
-- **Same output.** The output format and the conventions of section 7 are
-  those of the method proposed there,
-  `SimplexTree.compute_steenrod_barcodes`. On the same simplex tree the two
-  return equal arrays; the test suite checks this whenever a GUDHI build with
-  the method is importable.
-- **No dependence on the pull request.** This package works with the GUDHI
-  releases on PyPI, which do not have that method, and without GUDHI
-  altogether. It uses GUDHI's public interface only: `get_filtration()` of a
-  simplex tree and, in `rips_barcodes`, `RipsComplex`, `collapse_edges()`
-  and `expansion()`.
-- **If the method lands in GUDHI.** Nothing has to change. With a GUDHI
-  release that has it, `simplex_tree.compute_steenrod_barcodes(k, ...)` and
-  `steenroder.barcodes(k, simplex_tree, ...)` are interchangeable, with the
-  same keyword arguments and the same result; code that only uses simplex
-  trees can then drop this package if one dependency fewer is preferred. This
-  package remains the way to compute from a plain list of simplices, without
-  GUDHI, or with a GUDHI release older than the method.

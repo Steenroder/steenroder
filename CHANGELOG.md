@@ -2,9 +2,8 @@
 
 ## 1.0.0 (unreleased)
 
-A new implementation. The computation is a C++17 library, the one proposed
-for GUDHI as the `Steenrod_persistence` module, wrapped for Python with
-nanobind; it replaces the Numba code of 0.1.0. The results agree with 0.1.0
+A new implementation. The computation is a header-only C++17 library,
+wrapped for Python with nanobind; it replaces the Numba code of 0.1.0. The results agree with 0.1.0
 on every case of the reference tests, but the interface and the output format
 are new, so code written for 0.1.0 needs the changes listed under *Migrating
 from 0.1.0*. Code that has to keep working unchanged can pin the old version:
@@ -19,9 +18,8 @@ pip install "steenroder<1"
   accepts a list of simplices or a `gudhi.SimplexTree`.
 - `barcodes_from_simplex_tree(k, simplex_tree, ...)`.
 - `rips_barcodes(k, points=None, *, distance_matrix=None, max_edge_length=inf, max_dimension, ...)`.
-- The output format and conventions of the method proposed for GUDHI,
-  `SimplexTree.compute_steenrod_barcodes`: on the same simplex tree the two
-  return equal arrays.
+- With `absolute=True` the ordinary barcode equals GUDHI's persistence
+  intervals with coefficients in GF(2).
 - Input validation: an invalid filtration or invalid filtration values raise
   `ValueError` with the position of the offending simplex or value.
 - Wheels for CPython 3.10 to 3.14 on Linux (x86_64 and aarch64, glibc and

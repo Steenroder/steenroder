@@ -7,10 +7,8 @@ and the Sq^k Steenrod barcode over the field with two elements, following
     *Persistence Steenrod modules*, J. Appl. Comput. Topol. 6 (2022).
     https://doi.org/10.1007/s41468-022-00093-7
 
-The computation is done by a compiled extension built from the same C++
-headers as the ``Steenrod_persistence`` module proposed for GUDHI (pull
-request 1332); the results are identical to those of its method
-``SimplexTree.compute_steenrod_barcodes``.
+The computation is done by a compiled extension built from the package's
+header-only C++ library.
 
 Public API
 ----------
@@ -191,12 +189,6 @@ def barcodes(k, filtration, filtration_values=None, *, absolute=False,
     -----
     UserWarning
         If ``absolute=True`` and the duality condition is not satisfied.
-
-    Notes
-    -----
-    The output has the same format and conventions as the method
-    ``SimplexTree.compute_steenrod_barcodes`` proposed for GUDHI (pull
-    request 1332), which no GUDHI release has yet.
 
     Examples
     --------

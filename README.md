@@ -196,12 +196,12 @@ barcode has no essential bar (*Persistence Steenrod modules*, Section 4.2). A
 `UserWarning` names the degrees in `1..max_dim` where this fails; there the bars returned
 with `absolute=True` need not be the Steenrod barcode of absolute cohomology.
 
-### Relation to GUDHI
+### Use with GUDHI
 
-The same C++ headers are proposed for inclusion in GUDHI
-([pull request 1332](https://github.com/GUDHI/gudhi-devel/pull/1332)). This
-package does not depend on that pull request: it works with the GUDHI releases
-on PyPI and without GUDHI. See section 11 of [`docs/guide.md`](docs/guide.md).
+`steenroder` is compatible with GUDHI but does not need it. `barcodes` accepts
+a `gudhi.SimplexTree` from any GUDHI release, `rips_barcodes` builds its
+complex with GUDHI, and with `absolute=True` the ordinary barcode equals the
+persistence intervals that GUDHI computes with coefficients in GF(2).
 
 ### Relation to steenroder 0.1.0
 
@@ -243,7 +243,7 @@ form.
 
 ```
 .
-├── include/gudhi/         canonical headers, identical to GUDHI's module
+├── include/steenroder/   the C++ library, header-only, namespace steenroder
 │   ├── Steenrod_persistence.h      class: one reduction, Sq^k for any number of k
 │   ├── Steenrod_barcode.h          barcodes(): the whole pipeline, in indices
 │   ├── Steenrod_barcode_values.h   barcode_values(): the same in filtration values
@@ -251,21 +251,19 @@ form.
 │   ├── Steenrod_sq.h               Sq^k on cocycle representatives
 │   ├── Steenrod_cocycles.h         ordinary barcode and representatives
 │   ├── Steenrod_reduction.h        R = DV reduction
-│   ├── Steenrod_types.h, Steenrod_utils.h
-├── shim/gudhi/Debug_utils.h   stand-in for the one GUDHI header they include
-├── include/steenroder/    standalone helpers (not part of GUDHI)
+│   ├── Steenrod_types.h, Steenrod_utils.h, Steenrod_check.h
 │   ├── filtration.hpp              validate a simplex list, group by dimension
 │   ├── preprocessing.hpp           make_filtration_from_top()
 │   └── from_simplex_tree.hpp       any simplex-tree-like type → filtration
-├── src/bindings.cpp       nanobind module of the Python package
-├── src/steenroder/        the Python package
-├── tests/                 Catch2 (C++), Boost (GUDHI's own test) and pytest
-├── benchmarks/            timing programs; compare_with_0_1_0.py times 1.0 against 0.1.0
-└── tools/sync_gudhi.sh    keeps include/gudhi and the GUDHI tree identical
+├── src/bindings.cpp      nanobind module of the Python package
+├── src/steenroder/       the Python package
+├── tests/                Catch2 and Boost (C++), pytest (Python)
+├── benchmarks/           timing programs; compare_with_0_1_0.py times 1.0 against 0.1.0
+└── tools/sync_gudhi.sh   generates the copy of the headers proposed to GUDHI
 ```
 
-The algorithm lives only in `include/gudhi`. Everything else converts input
-and output.
+The algorithm lives in the `Steenrod_*.h` headers. Everything else converts
+input and output.
 
 ### Build and test
 
@@ -279,43 +277,42 @@ Options:
 
 | Option | Default | Effect |
 |---|---|---|
-| `STEENRODER_USE_TBB` | `OFF` | Define `GUDHI_USE_TBB` and link TBB; serial otherwise. |
+| `STEENRODER_USE_TBB` | `OFF` | Parallel build with TBB; serial otherwise. |
 | `BUILD_TESTS` | `ON` | Catch2 tests (fetches Catch2). |
-| `BUILD_GUDHI_TESTS` | `OFF` | GUDHI's Boost unit test, compiled against these headers (needs Boost). |
+| `BUILD_BOOST_TESTS` | `OFF` | Boost unit test (needs Boost). |
 | `BUILD_BENCHMARKS` | `OFF` | Timing programs. |
 | `BUILD_PYTHON_EXT` | `OFF` | The nanobind module; normally built through `pip`. |
 
-Without CMake, add `include/` and `shim/` to the include path and compile as
-C++17:
+Without CMake, add `include/` to the include path and compile as C++17:
 
 ```bash
-c++ -std=c++17 -O2 -I include -I shim your_program.cpp
+c++ -std=c++17 -O2 -I include your_program.cpp
 ```
 
 ### Usage
 
 ```cpp
-#include <gudhi/Steenrod_barcode.h>
-#include "steenroder/preprocessing.hpp"
+#include <steenroder/Steenrod_barcode.h>
+#include <steenroder/preprocessing.hpp>
 
-using namespace Gudhi::steenrod_persistence;
+using namespace steenroder;
 
 std::vector<Simplex> top = {
     {1,2,4}, {2,3,4}, {1,3,5}, {2,3,5}, {1,4,5},
     {1,2,6}, {1,3,6}, {3,4,6}, {2,5,6}, {4,5,6}};
 
-auto result = barcodes(1, steenroder::make_filtration_from_top(top));
+auto result = barcodes(1, make_filtration_from_top(top));
 // result.ordinary[d], result.steenrod[d]: bars {death_index, birth_index};
 // death_index == -1 marks an essential bar.
 ```
 
 To compute several Sq^k of one filtration with a single reduction, construct
-a `Steenrod_persistence` (`gudhi/Steenrod_persistence.h`) and call
+a `Steenrod_persistence` (`steenroder/Steenrod_persistence.h`) and call
 `steenrod_barcode(k)` for each `k`; `barcodes()` is a shorthand for one such
 call.
 
 `barcode_values()` and `barcode_values_absolute()` in
-`gudhi/Steenrod_barcode_values.h` return the same bars as filtration values,
+`steenroder/Steenrod_barcode_values.h` return the same bars as filtration values,
 split into finite and essential bars. See `docs/guide.md` in the repository.
 
 ### Python tests
@@ -325,7 +322,5 @@ pip install ".[test]"
 cd tests && python -m pytest
 ```
 
-Cases in `test_barcodes_providers.py` run against this package and, when a
-GUDHI build with the Steenrod module is importable, against GUDHI; the two
-must return equal arrays. `test_reference.py` compares with the frozen 0.1.0
+`test_reference.py` compares with the frozen 0.1.0
 implementation and is skipped when it, or numba, is not available.
