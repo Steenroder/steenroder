@@ -1,0 +1,13 @@
+sphinx
+myst-nb
+pydata-sphinx-theme
+ipykernel
+# examples: needed only to run the two notebooks under notebooks/examples
+giotto-tda
+gudhi
+numba
+scipy
+scikit-learn
+hdbscan
+matplotlib
+plotly
