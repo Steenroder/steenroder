@@ -1,11 +1,8 @@
-/*    This file is part of the Gudhi Library - https://gudhi.inria.fr/ - which is released under MIT.
- *    See file LICENSE or go to https://gudhi.inria.fr/licensing/ for full license details.
+/*    This file is part of steenroder - https://github.com/Steenroder/steenroder - released under the MIT license.
+ *    See the file LICENSE for details.
  *    Author(s):       Anibal M. Medina-Mardones
  *
- *    Copyright (C) 2026 Inria
- *
- *    Modification(s):
- *      - YYYY/MM Author: Description of the modification
+ *    Copyright (C) 2026 Steenroder
  */
 
 #include <algorithm>
@@ -19,10 +16,10 @@
 #define BOOST_TEST_MODULE "steenrod_persistence"
 #include <boost/test/unit_test.hpp>
 
-#include <gudhi/Steenrod_barcode.h>
-#include <gudhi/Steenrod_barcode_values.h>
+#include <steenroder/Steenrod_barcode.h>
+#include <steenroder/Steenrod_barcode_values.h>
 
-using namespace Gudhi::steenrod_persistence;
+using namespace steenroder;
 
 BOOST_AUTO_TEST_CASE(symm_diff_basic) {
   BOOST_CHECK((symm_diff({1, 3}, {2, 4}) == Column{1, 2, 3, 4}));

@@ -1,12 +1,12 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include <gudhi/Steenrod_utils.h>
+#include <steenroder/Steenrod_utils.h>
 
-using Gudhi::steenrod_persistence::Column;
-using Gudhi::steenrod_persistence::Index;
-using Gudhi::steenrod_persistence::pivot;
-using Gudhi::steenrod_persistence::symm_diff;
-using Gudhi::steenrod_persistence::symm_diff_inplace;
+using steenroder::Column;
+using steenroder::Index;
+using steenroder::pivot;
+using steenroder::symm_diff;
+using steenroder::symm_diff_inplace;
 
 // ── symm_diff ─────────────────────────────────────────────────────────────────
 

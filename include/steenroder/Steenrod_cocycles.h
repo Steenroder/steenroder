@@ -1,11 +1,8 @@
-/*    This file is part of the Gudhi Library - https://gudhi.inria.fr/ - which is released under MIT.
- *    See file LICENSE or go to https://gudhi.inria.fr/licensing/ for full license details.
+/*    This file is part of steenroder - https://github.com/Steenroder/steenroder - released under the MIT license.
+ *    See the file LICENSE for details.
  *    Author(s):       Anibal M. Medina-Mardones
  *
- *    Copyright (C) 2026 Inria
- *
- *    Modification(s):
- *      - YYYY/MM Author: Description of the modification
+ *    Copyright (C) 2026 Steenroder
  */
 
 #ifndef STEENROD_COCYCLES_H_
@@ -18,12 +15,10 @@
 #include <utility>
 #include <vector>
 
-#include <gudhi/Steenrod_types.h>
-#include <gudhi/Steenrod_reduction.h>
+#include <steenroder/Steenrod_types.h>
+#include <steenroder/Steenrod_reduction.h>
 
-namespace Gudhi {
-
-namespace steenrod_persistence {
+namespace steenroder {
 
 /** \brief Cohomology barcode together with cocycle representatives.
  * \ingroup steenrod_persistence
@@ -139,8 +134,6 @@ inline Barcode_result compute_barcode_and_coho_reps(const Reduced_triangular& rt
   return result;
 }
 
-}  // namespace steenrod_persistence
-
-}  // namespace Gudhi
+}  // namespace steenroder
 
 #endif  // STEENROD_COCYCLES_H_

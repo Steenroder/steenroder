@@ -1,8 +1,8 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include <gudhi/Steenrod_reduction.h>
+#include <steenroder/Steenrod_reduction.h>
 
-using namespace Gudhi::steenrod_persistence;
+using namespace steenroder;
 
 // ── drop_elements ─────────────────────────────────────────────────────────────
 

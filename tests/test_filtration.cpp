@@ -7,7 +7,7 @@
 
 #include "steenroder/filtration.hpp"
 
-using namespace Gudhi::steenrod_persistence;
+using namespace steenroder;
 using namespace steenroder;
 using Catch::Matchers::ContainsSubstring;
 

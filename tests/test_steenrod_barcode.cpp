@@ -1,8 +1,8 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include <gudhi/Steenrod_barcode_impl.h>
+#include <steenroder/Steenrod_barcode_impl.h>
 
-using namespace Gudhi::steenrod_persistence;
+using namespace steenroder;
 
 // ── Pipeline helper ───────────────────────────────────────────────────────────
 

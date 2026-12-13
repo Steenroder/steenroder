@@ -12,12 +12,12 @@
 #include <vector>
 
 #include "steenroder/preprocessing.hpp"
-#include <gudhi/Steenrod_reduction.h>
-#include <gudhi/Steenrod_cocycles.h>
-#include <gudhi/Steenrod_sq.h>
-#include <gudhi/Steenrod_barcode_impl.h>
+#include <steenroder/Steenrod_reduction.h>
+#include <steenroder/Steenrod_cocycles.h>
+#include <steenroder/Steenrod_sq.h>
+#include <steenroder/Steenrod_barcode_impl.h>
 
-using namespace Gudhi::steenrod_persistence;
+using namespace steenroder;
 using namespace steenroder;
 using Clock = std::chrono::high_resolution_clock;
 

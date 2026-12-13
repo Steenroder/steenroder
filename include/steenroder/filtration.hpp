@@ -8,16 +8,10 @@
 #include <utility>
 #include <vector>
 
-#include <gudhi/Steenrod_types.h>
-#include <gudhi/Steenrod_reduction.h>   // Filtration_by_dim, Spx_to_idx
+#include <steenroder/Steenrod_types.h>
+#include <steenroder/Steenrod_reduction.h>   // Filtration_by_dim, Spx_to_idx
 
 namespace steenroder {
-
-// Standalone helper: the filtration types are the canonical ones of the GUDHI
-// module (gudhi/Steenrod_types.h, gudhi/Steenrod_reduction.h).
-using Gudhi::steenrod_persistence::Filtration_by_dim;
-using Gudhi::steenrod_persistence::Index;
-using Gudhi::steenrod_persistence::Simplex;
 
 namespace detail {
 
@@ -55,7 +49,6 @@ inline Filtration_by_dim filtration_from_simplices(
     std::vector<Simplex> simplices,
     const std::vector<double>* filtration_values = nullptr
 ) {
-    using Gudhi::steenrod_persistence::Spx_to_idx;
 
     const std::size_t n = simplices.size();
 

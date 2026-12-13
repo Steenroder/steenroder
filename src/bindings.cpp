@@ -1,9 +1,7 @@
 // nanobind module of the standalone ``steenroder`` Python package.
 //
-// The computation is the one of the canonical headers in include/gudhi; this
-// file only converts between Python objects and C++ containers.  It does not
-// depend on GUDHI beyond those headers (no Simplex_tree, no GUDHI Python
-// utilities).
+// The computation is the one of the headers in include/steenroder; this file
+// only converts between Python objects and C++ containers.
 
 #include <chrono>
 #include <cstddef>
@@ -20,14 +18,14 @@
 #include <nanobind/stl/optional.h>
 #include <nanobind/stl/vector.h>
 
-#include <gudhi/Steenrod_barcode_values.h>
+#include <steenroder/Steenrod_barcode_values.h>
 
 #include "steenroder/filtration.hpp"
 
 namespace nb = nanobind;
 using namespace nb::literals;
 
-namespace sp = Gudhi::steenrod_persistence;
+namespace sp = steenroder;
 
 namespace {
 
@@ -205,7 +203,7 @@ nb::tuple compute(int k,
 NB_MODULE(_steenroder_ext, m) {
   m.doc() = "Compiled core of the steenroder package (internal).";
 
-#ifdef GUDHI_USE_TBB
+#ifdef STEENRODER_USE_TBB
   m.attr("use_tbb") = true;
 #else
   m.attr("use_tbb") = false;

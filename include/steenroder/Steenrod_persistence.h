@@ -1,11 +1,8 @@
-/*    This file is part of the Gudhi Library - https://gudhi.inria.fr/ - which is released under MIT.
- *    See file LICENSE or go to https://gudhi.inria.fr/licensing/ for full license details.
+/*    This file is part of steenroder - https://github.com/Steenroder/steenroder - released under the MIT license.
+ *    See the file LICENSE for details.
  *    Author(s):       Anibal M. Medina-Mardones
  *
- *    Copyright (C) 2026 Inria
- *
- *    Modification(s):
- *      - YYYY/MM Author: Description of the modification
+ *    Copyright (C) 2026 Steenroder
  */
 
 #ifndef STEENROD_PERSISTENCE_H_
@@ -16,20 +13,18 @@
 #include <utility>
 #include <vector>
 
-#ifdef GUDHI_USE_TBB
+#ifdef STEENRODER_USE_TBB
 #include <tbb/task_arena.h>
 #endif
 
-#include <gudhi/Debug_utils.h>
-#include <gudhi/Steenrod_types.h>
-#include <gudhi/Steenrod_reduction.h>
-#include <gudhi/Steenrod_cocycles.h>
-#include <gudhi/Steenrod_sq.h>
-#include <gudhi/Steenrod_barcode_impl.h>
+#include <steenroder/Steenrod_check.h>
+#include <steenroder/Steenrod_types.h>
+#include <steenroder/Steenrod_reduction.h>
+#include <steenroder/Steenrod_cocycles.h>
+#include <steenroder/Steenrod_sq.h>
+#include <steenroder/Steenrod_barcode_impl.h>
 
-namespace Gudhi {
-
-namespace steenrod_persistence {
+namespace steenroder {
 
 struct Barcodes_result;
 
@@ -122,12 +117,12 @@ class Steenrod_persistence {
    * @param[in] n_jobs  Maximum TBB worker threads for this call. ``-1``
    *                    (default) uses the global TBB scheduler default.
    *                    Honoured via ``tbb::task_arena`` only when the build
-   *                    has ``GUDHI_USE_TBB`` defined.
+   *                    has ``STEENRODER_USE_TBB`` defined.
    */
   BarcodeByDim steenrod_barcode(int k, int n_jobs = -1) const {
-    // Debug-mode guard against negative k, the GUDHI way to flag direct C++
-    // misuse; the Python interfaces check k themselves in every build mode.
-    GUDHI_CHECK(k >= 0, std::invalid_argument("Sq^k exponent k must be non-negative"));
+    // Debug-mode guard against negative k, for direct C++ callers; the Python
+    // interfaces check k themselves in every build mode.
+    STEENRODER_CHECK(k >= 0, std::invalid_argument("Sq^k exponent k must be non-negative"));
 
     // Sq^0 is the identity. This also keeps k = 0 away from the routines
     // below, which read dimension ``dim - 1`` for ``dim >= k``.
@@ -143,7 +138,7 @@ class Steenrod_persistence {
       return compute_steenrod_barcode(k, steenrod_matrix, reduction_, ordinary_, filtration_values_, n_jobs);
     };
 
-#ifdef GUDHI_USE_TBB
+#ifdef STEENRODER_USE_TBB
     BarcodeByDim result;
     tbb::task_arena arena(n_jobs > 0 ? n_jobs : tbb::task_arena::automatic);
     arena.execute([&] { result = body(); });
@@ -190,8 +185,6 @@ class Steenrod_persistence {
   Barcode_result ordinary_;
 };
 
-}  // namespace steenrod_persistence
-
-}  // namespace Gudhi
+}  // namespace steenroder
 
 #endif  // STEENROD_PERSISTENCE_H_

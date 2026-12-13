@@ -1,11 +1,8 @@
-/*    This file is part of the Gudhi Library - https://gudhi.inria.fr/ - which is released under MIT.
- *    See file LICENSE or go to https://gudhi.inria.fr/licensing/ for full license details.
+/*    This file is part of steenroder - https://github.com/Steenroder/steenroder - released under the MIT license.
+ *    See the file LICENSE for details.
  *    Author(s):       Anibal M. Medina-Mardones
  *
- *    Copyright (C) 2026 Inria
- *
- *    Modification(s):
- *      - YYYY/MM Author: Description of the modification
+ *    Copyright (C) 2026 Steenroder
  */
 
 #ifndef STEENROD_TYPES_H_
@@ -15,9 +12,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace Gudhi {
-
-namespace steenrod_persistence {
+namespace steenroder {
 
 /** \brief Index type used throughout the module.
  *
@@ -64,8 +59,6 @@ using BarcodeByDim = std::vector<Barcode>;
  */
 using CohoRep = std::vector<Index>;
 
-}  // namespace steenrod_persistence
-
-}  // namespace Gudhi
+}  // namespace steenroder
 
 #endif  // STEENROD_TYPES_H_

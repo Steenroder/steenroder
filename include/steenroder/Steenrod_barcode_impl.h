@@ -1,11 +1,8 @@
-/*    This file is part of the Gudhi Library - https://gudhi.inria.fr/ - which is released under MIT.
- *    See file LICENSE or go to https://gudhi.inria.fr/licensing/ for full license details.
+/*    This file is part of steenroder - https://github.com/Steenroder/steenroder - released under the MIT license.
+ *    See the file LICENSE for details.
  *    Author(s):       Anibal M. Medina-Mardones
  *
- *    Copyright (C) 2026 Inria
- *
- *    Modification(s):
- *      - YYYY/MM Author: Description of the modification
+ *    Copyright (C) 2026 Steenroder
  */
 
 #ifndef STEENROD_BARCODE_IMPL_H_
@@ -23,19 +20,17 @@
 #include <intrin.h>
 #endif
 
-#ifdef GUDHI_USE_TBB
+#ifdef STEENRODER_USE_TBB
 #include <tbb/parallel_for.h>
 #endif
 
-#include <gudhi/Steenrod_types.h>
-#include <gudhi/Steenrod_utils.h>
-#include <gudhi/Steenrod_reduction.h>
-#include <gudhi/Steenrod_cocycles.h>
-#include <gudhi/Steenrod_sq.h>
+#include <steenroder/Steenrod_types.h>
+#include <steenroder/Steenrod_utils.h>
+#include <steenroder/Steenrod_reduction.h>
+#include <steenroder/Steenrod_cocycles.h>
+#include <steenroder/Steenrod_sq.h>
 
-namespace Gudhi {
-
-namespace steenrod_persistence {
+namespace steenroder {
 
 /** \brief Count trailing zero bits of a non-zero 64-bit word.
  * \ingroup steenrod_persistence
@@ -379,7 +374,7 @@ inline Barcode steenrod_barcode_single_dim(Matrix& steenrod_matrix_dim,
  * \ingroup steenrod_persistence
  *
  * Each per-dimension slot is independent: the outer loop is parallelised
- * with TBB when ``GUDHI_USE_TBB`` is defined, and runs serially otherwise.
+ * with TBB when ``STEENRODER_USE_TBB`` is defined, and runs serially otherwise.
  *
  * @param[in] k                  Steenrod square exponent.
  * @param[in,out] steenrod_matrix Output of \ref compute_steenrod_matrix for
@@ -411,7 +406,7 @@ inline BarcodeByDim compute_steenrod_barcode(int k,
   // ``tbb::task_arena`` (when TBB is enabled); ``n_jobs`` is ignored here.
   // Writes to ``sb[dim]`` are slot-disjoint between iterations, so the
   // outer loop is safe to parallelise.
-#ifdef GUDHI_USE_TBB
+#ifdef STEENRODER_USE_TBB
   tbb::parallel_for(k, n_st_dims, [&](int dim) {
 #else
   for (int dim = k; dim < n_st_dims; ++dim) {
@@ -447,7 +442,7 @@ inline BarcodeByDim compute_steenrod_barcode(int k,
     }
 
     sb[dim] = std::move(sbd);
-#ifdef GUDHI_USE_TBB
+#ifdef STEENRODER_USE_TBB
   });
 #else
   }
@@ -456,8 +451,6 @@ inline BarcodeByDim compute_steenrod_barcode(int k,
   return sb;
 }
 
-}  // namespace steenrod_persistence
-
-}  // namespace Gudhi
+}  // namespace steenroder
 
 #endif  // STEENROD_BARCODE_IMPL_H_

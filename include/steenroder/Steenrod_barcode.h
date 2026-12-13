@@ -1,11 +1,8 @@
-/*    This file is part of the Gudhi Library - https://gudhi.inria.fr/ - which is released under MIT.
- *    See file LICENSE or go to https://gudhi.inria.fr/licensing/ for full license details.
+/*    This file is part of steenroder - https://github.com/Steenroder/steenroder - released under the MIT license.
+ *    See the file LICENSE for details.
  *    Author(s):       Anibal M. Medina-Mardones
  *
- *    Copyright (C) 2026 Inria
- *
- *    Modification(s):
- *      - YYYY/MM Author: Description of the modification
+ *    Copyright (C) 2026 Steenroder
  */
 
 #ifndef STEENROD_BARCODE_H_
@@ -17,17 +14,15 @@
 #include <utility>
 #include <vector>
 
-#include <gudhi/Debug_utils.h>
-#include <gudhi/Steenrod_types.h>
-#include <gudhi/Steenrod_reduction.h>
-#include <gudhi/Steenrod_cocycles.h>
-#include <gudhi/Steenrod_sq.h>
-#include <gudhi/Steenrod_barcode_impl.h>
-#include <gudhi/Steenrod_persistence.h>
+#include <steenroder/Steenrod_check.h>
+#include <steenroder/Steenrod_types.h>
+#include <steenroder/Steenrod_reduction.h>
+#include <steenroder/Steenrod_cocycles.h>
+#include <steenroder/Steenrod_sq.h>
+#include <steenroder/Steenrod_barcode_impl.h>
+#include <steenroder/Steenrod_persistence.h>
 
-namespace Gudhi {
-
-namespace steenrod_persistence {
+namespace steenroder {
 
 /** \brief Ordinary persistence barcode + Sq^k Steenrod barcode over GF(2).
  * \ingroup steenrod_persistence
@@ -69,7 +64,7 @@ struct Barcodes_result {
  *                               parallelised stages.  ``-1`` (default) uses
  *                               the global TBB scheduler default.  Honoured
  *                               via ``tbb::task_arena`` only when the build
- *                               has ``GUDHI_USE_TBB`` defined.
+ *                               has ``STEENRODER_USE_TBB`` defined.
  * @param[in] maxdim             Highest dimension processed by the
  *                               reduction.  Simplices of dimension above
  *                               ``maxdim`` are never read (``fbd`` is not
@@ -95,10 +90,9 @@ inline Barcodes_result barcodes(int k,
                                 const std::vector<double>* filtration_values = nullptr,
                                 int n_jobs = -1,
                                 int maxdim = -1) {
-  // Debug-mode guard against negative k.  Python users already get a clean
-  // ValueError from the nanobind interface in any build mode; this guard is
-  // the gudhi house-style way to flag direct C++ misuse in Debug builds.
-  GUDHI_CHECK(k >= 0, std::invalid_argument("Sq^k exponent k must be non-negative"));
+  // Debug-mode guard against negative k, for direct C++ callers; the Python
+  // interfaces check k themselves in every build mode.
+  STEENRODER_CHECK(k >= 0, std::invalid_argument("Sq^k exponent k must be non-negative"));
 
   // The object works on ``fbd`` and ``filtration_values`` in place (no copy);
   // both outlive it.
@@ -107,8 +101,6 @@ inline Barcodes_result barcodes(int k,
   return Barcodes_result{std::move(persistence).ordinary_barcode(), std::move(steenrod)};
 }
 
-}  // namespace steenrod_persistence
-
-}  // namespace Gudhi
+}  // namespace steenroder
 
 #endif  // STEENROD_BARCODE_H_

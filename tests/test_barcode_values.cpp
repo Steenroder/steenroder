@@ -3,10 +3,10 @@
 #include <stdexcept>
 #include <vector>
 
-#include <gudhi/Steenrod_barcode_values.h>
+#include <steenroder/Steenrod_barcode_values.h>
 #include "steenroder/preprocessing.hpp"
 
-using namespace Gudhi::steenrod_persistence;
+using namespace steenroder;
 using namespace steenroder;
 
 // ── Complexes ─────────────────────────────────────────────────────────────────
@@ -275,7 +275,7 @@ TEST_CASE("barcode_values_absolute: no flag on a contractible complex", "[values
 // ── Negative k ────────────────────────────────────────────────────────────────
 
 // These run in every build type: the check in Steenrod_barcode_values.h is an
-// active throw, unlike the GUDHI_CHECK in barcodes(), which is a no-op under
+// active throw, unlike the STEENRODER_CHECK in barcodes(), which is a no-op under
 // NDEBUG.
 TEST_CASE("barcode_values: negative k throws std::invalid_argument", "[values]") {
     auto fbd = rp2_fbd();

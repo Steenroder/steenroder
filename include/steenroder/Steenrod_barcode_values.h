@@ -1,11 +1,8 @@
-/*    This file is part of the Gudhi Library - https://gudhi.inria.fr/ - which is released under MIT.
- *    See file LICENSE or go to https://gudhi.inria.fr/licensing/ for full license details.
+/*    This file is part of steenroder - https://github.com/Steenroder/steenroder - released under the MIT license.
+ *    See the file LICENSE for details.
  *    Author(s):       Anibal M. Medina-Mardones
  *
- *    Copyright (C) 2026 Inria
- *
- *    Modification(s):
- *      - YYYY/MM Author: Description of the modification
+ *    Copyright (C) 2026 Steenroder
  */
 
 #ifndef STEENROD_BARCODE_VALUES_H_
@@ -18,12 +15,11 @@
 #include <utility>
 #include <vector>
 
-#include <gudhi/Steenrod_types.h>
-#include <gudhi/Steenrod_reduction.h>
-#include <gudhi/Steenrod_barcode.h>
+#include <steenroder/Steenrod_types.h>
+#include <steenroder/Steenrod_reduction.h>
+#include <steenroder/Steenrod_barcode.h>
 
-namespace Gudhi {
-namespace steenrod_persistence {
+namespace steenroder {
 
 /** \brief A barcode expressed in filtration values, split into finite and
  * essential bars, per dimension.
@@ -169,7 +165,7 @@ inline Barcodes_result barcodes_capped(int k,
  *                               by absolute filtration position.
  * @param[in] n_jobs             Maximum number of TBB worker threads; ``-1``
  *                               uses the global default.  Honoured only when
- *                               ``GUDHI_USE_TBB`` is defined.
+ *                               ``STEENRODER_USE_TBB`` is defined.
  * @param[in] max_dim            Largest dimension to return.  A negative
  *                               value keeps every dimension of the complex.
  * @exception std::invalid_argument If ``k`` is negative (in every build type).
@@ -214,7 +210,7 @@ inline Barcode_values_result barcode_values(int k,
  *                               by absolute filtration position.
  * @param[in] n_jobs             Maximum number of TBB worker threads; ``-1``
  *                               uses the global default.  Honoured only when
- *                               ``GUDHI_USE_TBB`` is defined.
+ *                               ``STEENRODER_USE_TBB`` is defined.
  * @param[in] max_dim            Largest absolute dimension to return.
  *                               Negative or out-of-range values keep every
  *                               dimension of the complex.
@@ -245,7 +241,6 @@ inline Barcode_values_result barcode_values_absolute(int k,
   return out;
 }
 
-}  // namespace steenrod_persistence
-}  // namespace Gudhi
+}  // namespace steenroder
 
 #endif  // STEENROD_BARCODE_VALUES_H_

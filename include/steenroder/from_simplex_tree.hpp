@@ -4,16 +4,10 @@
 #include <utility>
 #include <vector>
 
-#include <gudhi/Steenrod_types.h>
-#include <gudhi/Steenrod_reduction.h>   // Filtration_by_dim
+#include <steenroder/Steenrod_types.h>
+#include <steenroder/Steenrod_reduction.h>   // Filtration_by_dim
 
 namespace steenroder {
-
-// Standalone helper: the filtration types are the canonical ones of the GUDHI
-// module (gudhi/Steenrod_types.h, gudhi/Steenrod_reduction.h).
-using Gudhi::steenrod_persistence::Filtration_by_dim;
-using Gudhi::steenrod_persistence::Index;
-using Gudhi::steenrod_persistence::Simplex;
 
 // ── SimplexTreeFiltration ─────────────────────────────────────────────────────
 

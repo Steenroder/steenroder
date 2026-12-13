@@ -1,10 +1,10 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include <gudhi/Steenrod_barcode.h>
+#include <steenroder/Steenrod_barcode.h>
 #include "steenroder/preprocessing.hpp"
 #include "steenroder/from_simplex_tree.hpp"
 
-using namespace Gudhi::steenrod_persistence;
+using namespace steenroder;
 using namespace steenroder;
 
 // ── Helpers ───────────────────────────────────────────────────────────────────

@@ -1,8 +1,8 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include <gudhi/Steenrod_cocycles.h>
+#include <steenroder/Steenrod_cocycles.h>
 
-using namespace Gudhi::steenrod_persistence;
+using namespace steenroder;
 
 // ── Helpers to build the circle filtration ────────────────────────────────────
 //

@@ -1,11 +1,8 @@
-/*    This file is part of the Gudhi Library - https://gudhi.inria.fr/ - which is released under MIT.
- *    See file LICENSE or go to https://gudhi.inria.fr/licensing/ for full license details.
+/*    This file is part of steenroder - https://github.com/Steenroder/steenroder - released under the MIT license.
+ *    See the file LICENSE for details.
  *    Author(s):       Anibal M. Medina-Mardones
  *
- *    Copyright (C) 2026 Inria
- *
- *    Modification(s):
- *      - YYYY/MM Author: Description of the modification
+ *    Copyright (C) 2026 Steenroder
  */
 
 #ifndef STEENROD_SQ_H_
@@ -17,17 +14,15 @@
 #include <utility>
 #include <vector>
 
-#ifdef GUDHI_USE_TBB
+#ifdef STEENRODER_USE_TBB
 #include <tbb/parallel_for.h>
 #endif
 
-#include <gudhi/Steenrod_types.h>
-#include <gudhi/Steenrod_cocycles.h>
-#include <gudhi/Steenrod_reduction.h>
+#include <steenroder/Steenrod_types.h>
+#include <steenroder/Steenrod_cocycles.h>
+#include <steenroder/Steenrod_reduction.h>
 
-namespace Gudhi {
-
-namespace steenrod_persistence {
+namespace steenroder {
 
 /** \brief Sq^k matrix by dimension.
  * \ingroup steenrod_persistence
@@ -110,7 +105,7 @@ inline Matrix populate_steenrod_matrix_single_dim(const std::vector<CohoRep>& co
   // ``tbb::task_arena`` (when TBB is enabled); ``n_jobs`` is ignored here.
   // Writes to ``result[idx]`` are slot-disjoint, so the loop is safe to
   // parallelise.
-#ifdef GUDHI_USE_TBB
+#ifdef STEENRODER_USE_TBB
   tbb::parallel_for(0, n_reps, [&](int idx) {
 #else
   for (int idx = 0; idx < n_reps; ++idx) {
@@ -158,7 +153,7 @@ inline Matrix populate_steenrod_matrix_single_dim(const std::vector<CohoRep>& co
       p = q;
     }
     result[idx] = std::move(col);
-#ifdef GUDHI_USE_TBB
+#ifdef STEENRODER_USE_TBB
   });
 #else
   }
@@ -196,8 +191,6 @@ inline Steenrod_matrix compute_steenrod_matrix(int k,
   return st_matrix;
 }
 
-}  // namespace steenrod_persistence
-
-}  // namespace Gudhi
+}  // namespace steenroder
 
 #endif  // STEENROD_SQ_H_

@@ -11,19 +11,15 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 
 # ── Parallelism ───────────────────────────────────────────────────────────────
-# TBB is the only parallel backend. When enabled, GUDHI_USE_TBB is defined and
-# the headers parallelise the Sq^k and Steenrod-barcode stages; otherwise they
-# run serially.
-option(STEENRODER_USE_TBB "Define GUDHI_USE_TBB and link TBB::tbb" OFF)
+# TBB is the only parallel backend. When enabled, STEENRODER_USE_TBB is defined
+# and the headers parallelise the Sq^k and Steenrod-barcode stages; otherwise
+# they run serially.
+option(STEENRODER_USE_TBB "Define STEENRODER_USE_TBB and link TBB::tbb" OFF)
 
 # ── Header-only core library ──────────────────────────────────────────────────
-# include/gudhi holds the canonical headers (kept identical to the GUDHI module,
-# see tools/sync_gudhi.sh); include/steenroder holds standalone-only helpers.
 add_library(steenroder_core INTERFACE)
 target_include_directories(steenroder_core INTERFACE
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-  # Stand-in for GUDHI's Debug_utils.h; kept apart so it is never synced.
-  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/shim>
   $<INSTALL_INTERFACE:include>
 )
 target_compile_features(steenroder_core INTERFACE cxx_std_17)
@@ -37,7 +33,7 @@ else()
 endif()
 if(STEENRODER_USE_TBB)
   find_package(TBB REQUIRED)
-  target_compile_definitions(steenroder_core INTERFACE GUDHI_USE_TBB)
+  target_compile_definitions(steenroder_core INTERFACE STEENRODER_USE_TBB)
   target_link_libraries(steenroder_core INTERFACE TBB::tbb)
 endif()
 
@@ -48,13 +44,11 @@ if(BUILD_TESTS)
   add_subdirectory(tests)
 endif()
 
-# ── GUDHI-layout headers: Boost unit test ─────────────────────────────────────
-# Compiles tests/gudhi/test_steenrod_barcode.cpp against include/gudhi (the
-# canonical headers) and shim/ (stand-in for GUDHI's Debug_utils.h).
-option(BUILD_GUDHI_TESTS "Build the Boost unit test of the GUDHI-layout headers" OFF)
-if(BUILD_GUDHI_TESTS)
+# ── Boost unit test ───────────────────────────────────────────────────────────
+option(BUILD_BOOST_TESTS "Build the Boost unit test (needs Boost)" OFF)
+if(BUILD_BOOST_TESTS)
   enable_testing()
-  add_subdirectory(tests/gudhi)
+  add_subdirectory(tests/boost)
 endif()
 
 # ── Benchmarks (future) ───────────────────────────────────────────────────────
@@ -65,8 +59,7 @@ endif()
 
 # ── Python extension (nanobind) ───────────────────────────────────────────────
 # The compiled core of the standalone ``steenroder`` Python package, normally
-# built through scikit-build-core (see pyproject.toml).  It uses include/gudhi
-# and shim/ only; GUDHI itself is not needed.
+# built through scikit-build-core (see pyproject.toml).
 option(BUILD_PYTHON_EXT "Build the nanobind Python extension" OFF)
 if(BUILD_PYTHON_EXT)
   # Development.SABIModule, needed for the stable ABI, appeared in CMake 3.26.

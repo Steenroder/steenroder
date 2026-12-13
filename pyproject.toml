@@ -76,7 +76,7 @@ wheel.py-api = "cp312"
 # The sdist holds what a build needs, the tests that a wheel is checked with,
 # and the files a reader expects (README, LICENSE, CITATION.cff, CHANGELOG).
 sdist.include = [
-    "/include", "/shim", "/src", "/CMakeLists.txt",
+    "/include", "/src", "/CMakeLists.txt",
     "/tests/conftest.py", "/tests/test_package.py",
     "/tests/test_barcodes_providers.py", "/tests/test_simplex_tree_input.py",
     "/tests/test_preprocessing.py", "/CITATION.cff", "/CHANGELOG.md",
@@ -84,7 +84,7 @@ sdist.include = [
 sdist.exclude = [
     ".DS_Store", ".gitignore", ".github", "/build", "/build-*", "/.venv",
     "/dist", "/wheelhouse", "/benchmarks", "/docs", "/tools",
-    "/tests/gudhi", "/tests/*.cpp", "/tests/CMakeLists.txt",
+    "/tests/boost", "/tests/*.cpp", "/tests/CMakeLists.txt",
     "/tests/test_reference.py", "/tests/test_cyclooctane.py",
 ]
 
@@ -93,7 +93,7 @@ sdist.exclude = [
 [tool.scikit-build.cmake.define]
 BUILD_PYTHON_EXT = "ON"
 BUILD_TESTS = "OFF"
-BUILD_GUDHI_TESTS = "OFF"
+BUILD_BOOST_TESTS = "OFF"
 BUILD_BENCHMARKS = "OFF"
 
 [tool.pytest.ini_options]
