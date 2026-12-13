@@ -27,7 +27,7 @@ def _equal(result_a, result_b):
 
 
 def test_version():
-    assert steenroder.__version__ == "1.0.0rc1"
+    assert steenroder.__version__ == "1.0.0"
 
 
 def test_does_not_import_gudhi():

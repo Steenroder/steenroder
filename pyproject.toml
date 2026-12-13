@@ -4,7 +4,7 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "steenroder"
-version = "1.0.0rc1"
+version = "1.0.0"
 description = "Persistence Steenrod barcodes of filtered simplicial complexes"
 readme = "README.md"
 license = "MIT"
