@@ -14,7 +14,8 @@ which some class of degree d is Sq^k of a class of degree d - k. Spaces with
 the same Betti numbers can differ here: the torus and the Klein bottle both
 have mod 2 Betti numbers 1, 2, 1, but Sq^1 from degree 1 to degree 2 is zero
 for the torus and non-zero for the Klein bottle. A long Sq^1 bar in degree 2
-thus points to a Klein bottle; the cyclo-octane notebook does this on data.
+(with `absolute=True`, see [Output](#output)) thus points to a Klein bottle;
+the cyclo-octane notebook does this on data.
 
 Based on:
 
@@ -51,7 +52,7 @@ After the release:
 
 ```bash
 pip install steenroder            # NumPy (1.23 or later) is the only dependency
-pip install steenroder[gudhi]     # also installs GUDHI
+pip install "steenroder[gudhi]"   # also installs GUDHI
 ```
 
 Wheels will be provided for CPython 3.10 to 3.14 on Linux (x86_64 and aarch64,
@@ -108,12 +109,15 @@ Vietoris-Rips complex):
 
 ```python
 ordinary, steenrod = steenroder.rips_barcodes(
-    1, points, max_edge_length=1.5, max_dimension=3)
+    1, points, max_edge_length=1.5, max_dimension=3,
+    absolute=True, max_dim=2)
 ```
 
 The Sq^k barcode in degree `d` needs the `(d + 1)`-simplices, so a Rips
 complex has to be built one dimension higher than the highest degree of
-interest.
+interest, and `max_dim` drops the top degree. `absolute=True` gives the
+degrees and intervals of the usual persistent homology barcode; see
+[Output](#output).
 
 ### Functions
 
@@ -181,13 +185,15 @@ holds the bars of the classes Sq^k(x) with x of degree `d - k`.
 
 In the relative convention (default) an essential bar is `[-inf, a)`. With
 `absolute=True` finite bars move one dimension down, essential bars stay in
-place and read `[a, +inf)`; the stored numbers do not change. For the
+place and read `[a, +inf)`; the stored numbers do not change. A class of
+degree `d` that dies within the filtration is thus a finite bar in degree
+`d + 1` by default and in degree `d` with `absolute=True`. For the
 ordinary barcode the two conventions are equivalent, and the absolute one is
 the usual persistent homology barcode (de Silva, Morozov, Vejdemo-Johansson,
 *Dualities in persistent (co)homology*, 2011). For the Steenrod barcode they
-are equivalent only in the degrees where the relative ordinary barcode has no
-essential bar (*Persistence Steenrod modules*, Section 4.2). A `UserWarning`
-names the degrees in `1..max_dim` where this fails; there the bars returned
+are known to be equivalent only in the degrees where the relative ordinary
+barcode has no essential bar (*Persistence Steenrod modules*, Section 4.2). A
+`UserWarning` names the degrees in `1..max_dim` where this fails; there the bars returned
 with `absolute=True` need not be the Steenrod barcode of absolute cohomology.
 
 ### Relation to GUDHI
@@ -236,7 +242,7 @@ form.
 ### Layout
 
 ```
-cpp/
+.
 ├── include/gudhi/         canonical headers, identical to GUDHI's module
 │   ├── Steenrod_persistence.h      class: one reduction, Sq^k for any number of k
 │   ├── Steenrod_barcode.h          barcodes(): the whole pipeline, in indices
@@ -283,7 +289,7 @@ Without CMake, add `include/` and `shim/` to the include path and compile as
 C++17:
 
 ```bash
-c++ -std=c++17 -O2 -I cpp/include -I cpp/shim your_program.cpp
+c++ -std=c++17 -O2 -I include -I shim your_program.cpp
 ```
 
 ### Usage

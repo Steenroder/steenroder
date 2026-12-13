@@ -8,8 +8,9 @@ and the Sq^k Steenrod barcode over the field with two elements, following
     https://doi.org/10.1007/s41468-022-00093-7
 
 The computation is done by a compiled extension built from the same C++
-headers as the ``Steenrod_persistence`` module of GUDHI; the results are
-identical to those of ``gudhi.SimplexTree.compute_steenrod_barcodes``.
+headers as the ``Steenrod_persistence`` module proposed for GUDHI (pull
+request 1332); the results are identical to those of its method
+``SimplexTree.compute_steenrod_barcodes``.
 
 Public API
 ----------
@@ -24,7 +25,8 @@ barcodes_from_simplex_tree(k, simplex_tree, *, absolute=False, max_dim=None,
     ``gudhi.SimplexTree``; ``barcodes`` accepts such an object as well.
 
 rips_barcodes(k, points=None, *, distance_matrix=None, max_edge_length=inf,
-              max_dimension, absolute=False, max_dim=None, n_jobs=-1)
+              max_dimension, collapse_edges=True, absolute=False,
+              max_dim=None, n_jobs=-1)
     Barcodes of a Vietoris-Rips filtration, built with GUDHI.
 
 make_simplices, make_filtration, cone, suspension, sphere, wedge
@@ -307,7 +309,7 @@ def rips_barcodes(k, points=None, *, distance_matrix=None,
     Vietoris-Rips filtration.
 
     The Rips complex is built with GUDHI, which must be installed
-    (``pip install gudhi``, or ``pip install steenroder[gudhi]``).
+    (``pip install gudhi``, or ``pip install "steenroder[gudhi]"``).
 
     Parameters
     ----------
@@ -383,7 +385,7 @@ def rips_barcodes(k, points=None, *, distance_matrix=None,
     except ImportError:
         raise ImportError(
             "rips_barcodes requires GUDHI to build the Rips complex; install "
-            "it with `pip install gudhi` or `pip install steenroder[gudhi]`"
+            'it with `pip install gudhi` or `pip install "steenroder[gudhi]"`'
         ) from None
 
     if points is not None:

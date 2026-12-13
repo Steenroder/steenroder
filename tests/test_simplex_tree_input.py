@@ -238,7 +238,7 @@ def test_rips_barcodes_argument_checks():
 def test_rips_barcodes_without_gudhi_raises_import_error(monkeypatch):
     """With GUDHI absent, the error says how to install it."""
     monkeypatch.setitem(sys.modules, "gudhi", None)    # makes ``import gudhi`` fail
-    with pytest.raises(ImportError, match=r"pip install steenroder\[gudhi\]"):
+    with pytest.raises(ImportError, match=r'pip install "steenroder\[gudhi\]"'):
         steenroder.rips_barcodes(1, _noisy_circle(10), max_dimension=2)
 
 

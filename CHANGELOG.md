@@ -28,7 +28,7 @@ pip install "steenroder<1"
   musl), macOS (arm64 and x86_64) and Windows (AMD64). The wheels are serial;
   a build from source can enable TBB.
 - NumPy 1.23 or later is the only requirement. GUDHI is optional
-  (`pip install steenroder[gudhi]`) and is needed only by `rips_barcodes`.
+  (`pip install "steenroder[gudhi]"`) and is needed only by `rips_barcodes`.
 
 ### Kept from 0.1.0
 
