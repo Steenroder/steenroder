@@ -267,3 +267,20 @@ def test_gudhi_rips_tree_matches_gudhi_method():
             ours = steenroder.barcodes(1, st, absolute=absolute, max_dim=2)
             theirs = st.compute_steenrod_barcodes(k=1, absolute=absolute, max_dim=2)
             assert _equal(ours, theirs)
+
+
+@requires_gudhi_package
+def test_absolute_ordinary_barcode_matches_gudhi_persistence():
+    """With absolute=True the ordinary barcode is GUDHI's persistence, mod 2."""
+    from gudhi import RipsComplex
+    st = RipsComplex(points=_noisy_circle(), max_edge_length=1.2) \
+        .create_simplex_tree(max_dimension=3)
+    st.compute_persistence(homology_coeff_field=2, min_persistence=0)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        (finites, infinites), _ = steenroder.barcodes(1, st, absolute=True, max_dim=2)
+    for d in range(3):
+        theirs = st.persistence_intervals_in_dimension(d).reshape(-1, 2)
+        finite = np.isfinite(theirs[:, 1])
+        assert sorted(map(tuple, theirs[finite])) == sorted(map(tuple, finites[d]))
+        assert np.array_equal(np.sort(theirs[~finite, 0]), np.sort(infinites[d]))
