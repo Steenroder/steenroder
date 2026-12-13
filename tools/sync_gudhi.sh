@@ -55,7 +55,7 @@ to_gudhi() {
  *    See file LICENSE or go to https://gudhi.inria.fr/licensing/ for full license details.
  *    Author(s):       Anibal M. Medina-Mardones
  *
- *    Copyright (C) 2026 Steenroder
+ *    Copyright (C) 2026 Inria
  *
  *    Modification(s):
  *      - YYYY/MM Author: Description of the modification
