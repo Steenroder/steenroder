@@ -9,3 +9,4 @@ benchmarks/*.json.gz
 benchmarks/*.json
 **/__pycache__/
 *.pyc
+docs/_build/
