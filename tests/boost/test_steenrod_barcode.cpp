@@ -346,6 +346,51 @@ BOOST_AUTO_TEST_CASE(k_above_top_dimension) {
   }
 }
 
+// Classes born after every simplex of the dimension below the target: the
+// Steenrod column is unlocked from the start of the reduction.
+BOOST_AUTO_TEST_CASE(class_born_after_every_simplex_of_the_previous_dimension) {
+  // One Steenrod column, of a class born at position 7, after the three
+  // (dim-1)-simplices at positions 3, 4, 5; the second of these has the
+  // only dim-simplex in its coboundary.
+  const std::vector<Index> idxs_prev = {3, 4, 5};
+  const Matrix reduced_prev = {{}, {0}, {}};
+  const std::vector<Index> births = {7};
+
+  // A zero column is the zero class: no bar.
+  {
+    Matrix dense_in = {{}}, sparse_in = {{}};
+    BOOST_CHECK(steenrod_barcode_single_dim(dense_in, 1, idxs_prev, reduced_prev, births).empty());
+    BOOST_CHECK(steenrod_barcode_single_dim_sparse(sparse_in, 1, idxs_prev, reduced_prev, births).empty());
+  }
+  // A non-zero column lives until the coboundary of position 4 kills it.
+  {
+    Matrix dense_in = {{0}}, sparse_in = {{0}};
+    const Barcode expected = {{4, 7}};
+    BOOST_CHECK(steenrod_barcode_single_dim(dense_in, 1, idxs_prev, reduced_prev, births) == expected);
+    BOOST_CHECK(steenrod_barcode_single_dim_sparse(sparse_in, 1, idxs_prev, reduced_prev, births) == expected);
+  }
+  // Two classes born after every (dim-1)-simplex with the same non-zero
+  // column: the younger one is in the span of the older from its birth on.
+  {
+    const std::vector<Index> two_births = {8, 7};
+    const Matrix no_coboundary = {{}, {}, {}};
+    Matrix dense_in = {{0}, {0}}, sparse_in = {{0}, {0}};
+    const Barcode expected = {{-1, 8}};
+    BOOST_CHECK(steenrod_barcode_single_dim(dense_in, 1, idxs_prev, no_coboundary, two_births) == expected);
+    BOOST_CHECK(steenrod_barcode_single_dim_sparse(sparse_in, 1, idxs_prev, no_coboundary, two_births) == expected);
+  }
+
+  // A filled triangle, then an isolated vertex: Sq^2 vanishes on degree 0.
+  Filtration_by_dim fbd(3);
+  fbd[0].idxs = {0, 1, 2, 7};
+  fbd[0].tups = {{0}, {1}, {2}, {3}};
+  fbd[1].idxs = {3, 4, 5};
+  fbd[1].tups = {{0, 1}, {0, 2}, {1, 2}};
+  fbd[2].idxs = {6};
+  fbd[2].tups = {{0, 1, 2}};
+  for (const Barcode& bars : barcodes(/*k=*/2, fbd).steenrod) BOOST_CHECK(bars.empty());
+}
+
 // The functions of Steenrod_barcode_values.h reject a negative k in every
 // build type (barcodes() itself only checks it in debug mode).
 BOOST_AUTO_TEST_CASE(negative_k_through_values_header) {

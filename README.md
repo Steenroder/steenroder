@@ -218,6 +218,9 @@ It differs as follows:
 - `absolute` is keyword-only, and `rips_barcodes` takes GUDHI's parameter
   names;
 - invalid input raises `ValueError`;
+- for k ≥ 2, 0.1.0 could return a Sq^k bar for a class whose square is zero,
+  when the class is born after every simplex of the dimension below the
+  target; 1.0 does not;
 - the pipeline functions and `plot_diagrams` are not part of this package.
 
 The keywords and argument orders of 0.1.0 that 1.0 no longer accepts raise

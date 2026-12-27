@@ -4,7 +4,8 @@
 
 A new implementation. The computation is a header-only C++17 library,
 wrapped for Python with nanobind; it replaces the Numba code of 0.1.0. The results agree with 0.1.0
-on every case of the reference tests, but the interface and the output format
+on every case of the reference tests (see *Fixed* for the one known
+difference), but the interface and the output format
 are new, so code written for 0.1.0 needs the changes listed under *Migrating
 from 0.1.0*. Code that has to keep working unchanged can pin the old version:
 
@@ -27,6 +28,14 @@ pip install "steenroder<1"
   a build from source can enable TBB.
 - NumPy 1.23 or later is the only requirement. GUDHI is optional
   (`pip install "steenroder[gudhi]"`) and is needed only by `rips_barcodes`.
+
+### Fixed
+
+- For k ≥ 2, 0.1.0 returned a Sq^k bar for a class whose square is zero when
+  the class is born after every simplex of dimension d - 1, d being the
+  degree of the square: for instance a Sq^2 bar in degree 2 for a filled
+  triangle followed by an isolated vertex. Such bars are no longer returned.
+  Sq^1 barcodes and ordinary barcodes are not concerned.
 
 ### Kept from 0.1.0
 

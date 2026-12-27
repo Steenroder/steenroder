@@ -39,6 +39,61 @@ def test_does_not_import_gudhi():
 
 
 # ---------------------------------------------------------------------------
+# Classes born after every simplex of the dimension below the target
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("absolute", [False, True])
+def test_no_square_of_a_class_of_degree_below_k(absolute):
+    """Sq^2 vanishes on classes of degree 0 and 1.  The class of the edge
+    (4, 5) is born after every triangle and that of the vertex 6 after
+    every edge; 0.1.0 returned a Sq^2 bar for each."""
+    filtration = [(0,), (1,), (2,), (3,), (0, 1), (0, 2), (1, 2), (0, 3),
+                  (1, 3), (2, 3), (0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3),
+                  (0, 1, 2, 3), (4,), (5,), (4, 5), (6,)]
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        ordinary, steenrod = steenroder.barcodes(2, filtration,
+                                                 absolute=absolute)
+    finites, infinites = steenrod
+    assert [len(bars) for bars in finites] == [0, 0, 0, 0]
+    assert [len(bars) for bars in infinites] == [0, 0, 0, 0]
+
+
+@pytest.mark.parametrize("absolute", [False, True])
+def test_no_essential_square_when_every_class_is_born_late(absolute):
+    """A tetrahedron at value 0, a vertex at 1, an edge at 2.  The bars of
+    degree 1 inside the tetrahedron have length zero and are dropped, so the
+    only class of degree 1 left is that of the last edge, born after every
+    triangle; 0.1.0 returned an essential Sq^2 bar in degree 3 for it."""
+    tetrahedron = [(0,), (1,), (2,), (3,), (0, 1), (0, 2), (0, 3), (1, 2),
+                   (1, 3), (2, 3), (0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3),
+                   (0, 1, 2, 3)]
+    filtration = tetrahedron + [(4,), (3, 4)]
+    values = [0.0] * len(tetrahedron) + [1.0, 2.0]
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        ordinary, steenrod = steenroder.barcodes(2, filtration, values,
+                                                 absolute=absolute)
+    finites, infinites = steenrod
+    assert [len(bars) for bars in finites] == [0, 0, 0, 0]
+    assert [len(bars) for bars in infinites] == [0, 0, 0, 0]
+
+
+def test_steenrod_bars_lie_inside_ordinary_bars():
+    """The image of Sq^k is a submodule: at every position its rank is at
+    most that of the ordinary barcode, in every degree."""
+    filtration = [(0,), (1,), (2,), (0, 1), (0, 2), (1, 2), (0, 1, 2), (3,)]
+    for k in (1, 2, 3):
+        (fin, inf), (st_fin, st_inf) = steenroder.barcodes(k, filtration)
+        for d in range(len(fin)):
+            for position in range(len(filtration)):
+                def alive(finite, infinite):
+                    return (sum(a <= position < b for a, b in finite[d])
+                            + sum(position < b for b in infinite[d]))
+                assert alive(st_fin, st_inf) <= alive(fin, inf)
+
+
+# ---------------------------------------------------------------------------
 # Input forms
 # ---------------------------------------------------------------------------
 

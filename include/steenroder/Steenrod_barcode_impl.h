@@ -152,22 +152,46 @@ inline Barcode steenrod_barcode_single_dim_sparse(Matrix& steenrod_matrix_dim,
   std::vector<bool> alive(n_cols_st, true);
   Barcode result;
 
-  if (n_births != 0 && n_cols_red != 0) {
-    // Find the first index ii in [0, n_births) where ``births_dim_minus_k[ii]
-    // <= idxs_prev_dim.back()``, or n_births - 1 if no such index exists.
-    // ``births_dim_minus_k`` is decreasing, so we use
-    // ``std::lower_bound`` with ``std::greater<Index>{}`` (O(log n)) --
-    // this includes equality, matching the original loop's
-    // ``max_prev >= births_dim_minus_k[ii]`` break condition.
-    int n_cols_st_curr = 0;
-    {
-      auto it = std::lower_bound(births_dim_minus_k.begin(), births_dim_minus_k.end(),
-                                 idxs_prev_dim.back(), std::greater<Index>{});
-      n_cols_st_curr = (it == births_dim_minus_k.end())
-                           ? n_births - 1
-                           : static_cast<int>(std::distance(births_dim_minus_k.begin(), it));
-    }
+  // The Steenrod columns of the classes born after every (dim-1)-simplex are
+  // unlocked before the loop below starts: these are the first
+  // ``n_cols_st_curr`` columns, up to the first birth that is not after
+  // ``idxs_prev_dim.back()`` (``births_dim_minus_k`` is decreasing, hence
+  // ``std::lower_bound`` with ``std::greater<Index>{}``).
+  int n_cols_st_curr = n_births;
+  if (n_cols_red != 0) {
+    auto it = std::lower_bound(births_dim_minus_k.begin(), births_dim_minus_k.end(),
+                               idxs_prev_dim.back(), std::greater<Index>{});
+    n_cols_st_curr = static_cast<int>(std::distance(births_dim_minus_k.begin(), it));
+  }
 
+  // Birth step of these columns (step ``j = i`` of Algorithm 3 in
+  // \cite lupo2022persistencesteenrod): no coboundary is available yet, so
+  // each column is reduced against the older Steenrod columns only. One that
+  // reduces to zero is the zero class from its birth on and has no bar. In
+  // the Steenrod matrix of a filtration these columns are all zero: a
+  // dim-simplex in the support of Sq^k of a cochain has a (dim-1)-face that
+  // comes after the cochain's simplices.
+  {
+    std::vector<Index> st_pivots_claimed;
+    for (int ii = n_cols_red; ii < n_cols_red + n_cols_st_curr; ++ii) {
+      Index highest_one = col(ii).empty() ? -1 : col(ii).front();
+      int pc = (highest_one >= 0) ? pivots_lookup[highest_one] : -1;
+      while (highest_one >= 0 && pc >= 0) {
+        symm_diff_inplace(st_col(ii), col(pc));
+        highest_one = col(ii).empty() ? -1 : col(ii).front();
+        pc = (highest_one >= 0) ? pivots_lookup[highest_one] : -1;
+      }
+      if (highest_one >= 0) {
+        pivots_lookup[highest_one] = ii;
+        st_pivots_claimed.push_back(highest_one);
+      } else {
+        alive[ii - n_cols_red] = false;
+      }
+    }
+    for (Index p : st_pivots_claimed) pivots_lookup[p] = -1;
+  }
+
+  if (n_births != 0 && n_cols_red != 0) {
     for (int i = n_cols_red - 1; i >= 0; --i) {
       const Index idx = idxs_prev_dim[i];
 
@@ -240,8 +264,10 @@ inline Barcode steenrod_barcode_single_dim_sparse(Matrix& steenrod_matrix_dim,
  * in reverse filtration order, registering their R-column pivots permanently.
  * After each (dim-1)-simplex, reduce any newly unlocked Steenrod column (those
  * with birth <= the current absolute index) against the permanent pivots.
- * A column that reduces to zero records a finite bar; surviving columns yield
- * essential bars.
+ * A column that reduces to zero at a (dim-1)-simplex before its birth records
+ * a finite bar; one that is zero from its birth on records none; surviving
+ * columns yield essential bars. The columns born after every (dim-1)-simplex
+ * get their birth step before the loop.
  *
  * The Steenrod columns are held as \ref Dense_column bitsets and the R
  * columns stay sparse, so a reduction step costs ``O(|R column|)`` rather
@@ -289,23 +315,43 @@ inline Barcode steenrod_barcode_single_dim(Matrix& steenrod_matrix_dim,
   std::vector<bool> alive(n_cols_st, true);
   Barcode result;
 
-  if (n_births != 0 && n_cols_red != 0) {
-    // Find the first index ii in [0, n_births) where ``births_dim_minus_k[ii]
-    // <= idxs_prev_dim.back()``, or n_births - 1 if no such index exists.
-    // ``births_dim_minus_k`` is decreasing, so we use
-    // ``std::lower_bound`` with ``std::greater<Index>{}`` (O(log n)) --
-    // this includes equality, matching the original loop's
-    // ``max_prev >= births_dim_minus_k[ii]`` break condition.
-    int n_cols_st_curr = 0;
-    {
-      auto it = std::lower_bound(births_dim_minus_k.begin(), births_dim_minus_k.end(),
-                                 idxs_prev_dim.back(), std::greater<Index>{});
-      n_cols_st_curr = (it == births_dim_minus_k.end())
-                           ? n_births - 1
-                           : static_cast<int>(std::distance(births_dim_minus_k.begin(), it));
-    }
+  // The Steenrod columns of the classes born after every (dim-1)-simplex are
+  // unlocked before the loop below starts: these are the first
+  // ``n_cols_st_curr`` columns, up to the first birth that is not after
+  // ``idxs_prev_dim.back()`` (``births_dim_minus_k`` is decreasing, hence
+  // ``std::lower_bound`` with ``std::greater<Index>{}``).
+  int n_cols_st_curr = n_births;
+  if (n_cols_red != 0) {
+    auto it = std::lower_bound(births_dim_minus_k.begin(), births_dim_minus_k.end(),
+                               idxs_prev_dim.back(), std::greater<Index>{});
+    n_cols_st_curr = static_cast<int>(std::distance(births_dim_minus_k.begin(), it));
+  }
 
-    std::vector<Index> st_pivots_claimed;
+  // Birth step of these columns (step ``j = i`` of Algorithm 3 in
+  // \cite lupo2022persistencesteenrod): no coboundary is available yet, so
+  // each column is reduced against the older Steenrod columns only. One that
+  // reduces to zero is the zero class from its birth on and has no bar. In
+  // the Steenrod matrix of a filtration these columns are all zero: a
+  // dim-simplex in the support of Sq^k of a cochain has a (dim-1)-face that
+  // comes after the cochain's simplices.
+  std::vector<Index> st_pivots_claimed;
+  for (int ii = 0; ii < n_cols_st_curr; ++ii) {
+    Dense_column& c = st_cols[ii];
+    int pc = c.empty() ? -1 : pivots_lookup[c.lowest()];
+    while (pc >= 0) {
+      c.add(st_cols[pc - n_cols_red]);
+      pc = c.empty() ? -1 : pivots_lookup[c.lowest()];
+    }
+    if (!c.empty()) {
+      pivots_lookup[c.lowest()] = n_cols_red + ii;
+      st_pivots_claimed.push_back(c.lowest());
+    } else {
+      alive[ii] = false;
+    }
+  }
+  for (Index p : st_pivots_claimed) pivots_lookup[p] = -1;
+
+  if (n_births != 0 && n_cols_red != 0) {
     for (int i = n_cols_red - 1; i >= 0; --i) {
       const Index idx = idxs_prev_dim[i];
 
