@@ -36,33 +36,29 @@ which builds the complexes, but does not depend on it.
 
 ### Installation
 
-Version 1.0 is not on PyPI yet: `pip install steenroder` still installs
-0.1.0, the original Numba implementation, whose interface is different. Until
-the release, install from source:
-
-```bash
-git clone https://github.com/Steenroder/steenroder
-pip install ./steenroder
-```
-
-A build from source needs a C++17 compiler and CMake ≥ 3.26; it uses
-scikit-build-core and nanobind. GUDHI is not needed at build time.
-
-After the release:
-
 ```bash
 pip install steenroder            # NumPy (1.23 or later) is the only dependency
 pip install "steenroder[gudhi]"   # also installs GUDHI
 ```
 
-Wheels will be provided for CPython 3.10 to 3.14 on Linux (x86_64 and aarch64,
+Version 1.0 replaces 0.1.0, the original Numba implementation, whose
+interface is different; see
+[Relation to steenroder 0.1.0](#relation-to-steenroder-010).
+
+Wheels are provided for CPython 3.10 to 3.14 on Linux (x86_64 and aarch64,
 glibc and musl), macOS (arm64 and x86_64) and Windows (AMD64). **The wheels
 are serial.** The parallel code path uses
 [TBB](https://github.com/uxlfoundation/oneTBB), and a portable parallel wheel
 would have to bundle or depend on a TBB runtime on every platform; this is
-left for a later release. A build from source can enable it:
+left for a later release.
+
+A build from source needs a C++17 compiler and CMake ≥ 3.26; it uses
+scikit-build-core and nanobind. GUDHI is not needed at build time. It can
+enable TBB:
 
 ```bash
+git clone https://github.com/Steenroder/steenroder
+cd steenroder
 pip install . --config-settings=cmake.define.STEENRODER_USE_TBB=ON
 ```
 

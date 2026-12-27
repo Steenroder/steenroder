@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (2026-12-13)
+## 1.0.0 (2026-12-27)
 
 A new implementation. The computation is a header-only C++17 library,
 wrapped for Python with nanobind; it replaces the Numba code of 0.1.0. The results agree with 0.1.0
