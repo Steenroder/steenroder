@@ -12,3 +12,4 @@ sed 's|(../README.md)|(index.md)|g' guide.md > "$src/guide.md"
 cp ../CHANGELOG.md "$src/changelog.md"
 cp -R ../notebooks ../data "$src"
 PLOTLY_RENDERER="${PLOTLY_RENDERER:-notebook_connected}" python -m sphinx -b html "$src" _build/html "$@"
+cp "$src"/notebooks/*.png _build/html/notebooks/
