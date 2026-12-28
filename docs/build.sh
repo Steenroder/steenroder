@@ -11,4 +11,4 @@ printf '\n```{toctree}\n:hidden:\n\napi\nguide\nnotebooks\nchangelog\n```\n' >> 
 sed 's|(../README.md)|(index.md)|g' guide.md > "$src/guide.md"
 cp ../CHANGELOG.md "$src/changelog.md"
 cp -R ../notebooks ../data "$src"
-python -m sphinx -b html "$src" _build/html "$@"
+PLOTLY_RENDERER="${PLOTLY_RENDERER:-notebook_connected}" python -m sphinx -b html "$src" _build/html "$@"
