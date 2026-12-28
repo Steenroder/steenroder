@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>API reference &#8212; steenroder 1.0.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=8d563738"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdn.plot.ly/plotly-3.5.0.min.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="C++ guide" href="guide.html" />
+    <link rel="prev" title="steenroder" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.0" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">steenroder 1.0.0</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide.html">
+    C++ guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="notebooks.html">
+    Notebooks
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="changelog.html">
+    Changelog
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Steenroder/steenroder" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide.html">
+    C++ guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="notebooks.html">
+    Notebooks
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="changelog.html">
+    Changelog
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Steenroder/steenroder" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">API reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="api-reference">
+<h1>API reference<a class="headerlink" href="#api-reference" title="Link to this heading">#</a></h1>
+<section id="barcodes">
+<h2>Barcodes<a class="headerlink" href="#barcodes" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="steenroder.barcodes">
+<span class="sig-prename descclassname"><span class="pre">steenroder.</span></span><span class="sig-name descname"><span class="pre">barcodes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filtration</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filtration_values</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">absolute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#steenroder.barcodes" title="Link to this definition">#</a></dt>
+<dd><p>Compute the ordinary and Sq^k Steenrod persistence barcodes of a
+filtered simplicial complex, with coefficients in GF(2).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>k</strong> (<em>int</em>) – Non-negative integer selecting the Steenrod square Sq^k.  Sq^0 is the
+identity, so for <code class="docutils literal notranslate"><span class="pre">k=0</span></code> the Steenrod barcode equals the ordinary one.</p></li>
+<li><p><strong>filtration</strong> (<em>iterable</em><em> of </em><em>iterables</em><em> of </em><em>int</em><em>, or </em><em>simplex tree</em>) – <p>A simplex-wise filtration: entry <code class="docutils literal notranslate"><span class="pre">i</span></code> holds the vertices of the
+<code class="docutils literal notranslate"><span class="pre">i</span></code>-th simplex to enter.  Vertices may come in any order.  The
+list must be closed under taking faces, and every face must come
+before its cofaces.</p>
+<p>Alternatively a <code class="docutils literal notranslate"><span class="pre">gudhi.SimplexTree</span></code>, or any object whose
+<code class="docutils literal notranslate"><span class="pre">get_filtration()</span></code> method yields pairs
+<code class="docutils literal notranslate"><span class="pre">(simplex,</span> <span class="pre">filtration_value)</span></code> in filtration order.  The tree
+carries its own filtration values, so <code class="docutils literal notranslate"><span class="pre">filtration_values</span></code> must
+then be left as <code class="docutils literal notranslate"><span class="pre">None</span></code>.  GUDHI is not imported.</p>
+</p></li>
+<li><p><strong>filtration_values</strong> (<em>array-like</em><em> of </em><em>float</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – One filtration value per simplex, in the same order as
+<code class="docutils literal notranslate"><span class="pre">filtration</span></code>; it must be non-decreasing.  Bars whose two endpoints
+have equal filtration values are discarded.  If <code class="docutils literal notranslate"><span class="pre">None</span></code>, the
+position <code class="docutils literal notranslate"><span class="pre">i</span></code> of each simplex is used as its value, so bars are
+expressed in filtration positions.</p></li>
+<li><p><strong>absolute</strong> (<em>bool</em><em>, </em><em>default False</em>) – If <code class="docutils literal notranslate"><span class="pre">False</span></code>, return the barcodes in the relative-cohomology
+convention (see Returns).  If <code class="docutils literal notranslate"><span class="pre">True</span></code>, return them in the
+absolute-cohomology convention: finite bars move one dimension down
+and essential bars stay in place; the stored values do not change.
+For the Steenrod barcode the conversion is guaranteed only when the
+ordinary barcode has no essential bars in degrees <code class="docutils literal notranslate"><span class="pre">1..max_dim</span></code>
+(the duality condition); otherwise a <code class="docutils literal notranslate"><span class="pre">UserWarning</span></code> names the
+degrees where it fails.</p></li>
+<li><p><strong>max_dim</strong> (<em>int</em><em> or </em><em>None</em><em>, </em><em>default None</em>) – Largest dimension returned.  <code class="docutils literal notranslate"><span class="pre">None</span></code> returns every dimension of the
+complex.  The bars returned for dimensions <code class="docutils literal notranslate"><span class="pre">0..max_dim</span></code> are
+identical to those of the full computation: only the output is
+truncated, never the complex.</p></li>
+<li><p><strong>n_jobs</strong> (<em>int</em><em>, </em><em>default -1</em>) – Maximum number of threads when the package was built with TBB;
+<code class="docutils literal notranslate"><span class="pre">-1</span></code> uses all available cores.  Accepted and ignored in a serial
+build.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><p><strong>ordinary, steenrod</strong> – Each of the two barcodes is a pair <code class="docutils literal notranslate"><span class="pre">(finites,</span> <span class="pre">infinites)</span></code> of lists
+indexed by cohomological degree.  In the Steenrod barcode the degree
+is that of the image: degree <code class="docutils literal notranslate"><span class="pre">d</span></code> holds the bars of the classes
+Sq^k(x) with x of degree <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">-</span> <span class="pre">k</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">finites[d]</span></code> is a float array of shape <code class="docutils literal notranslate"><span class="pre">(n_bars,</span> <span class="pre">2)</span></code>.  Each row
+<code class="docutils literal notranslate"><span class="pre">(a,</span> <span class="pre">b)</span></code> with <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">&lt;</span> <span class="pre">b</span></code> is a finite bar, encoding the interval
+<code class="docutils literal notranslate"><span class="pre">[a,</span> <span class="pre">b)</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">infinites[d]</span></code> is a float array of shape <code class="docutils literal notranslate"><span class="pre">(n_bars,)</span></code> holding the
+single finite endpoint <code class="docutils literal notranslate"><span class="pre">a</span></code> of each essential bar: the interval
+<code class="docutils literal notranslate"><span class="pre">[-inf,</span> <span class="pre">a)</span></code> in the relative convention, <code class="docutils literal notranslate"><span class="pre">[a,</span> <span class="pre">+inf)</span></code> in the
+absolute one.</p>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pair of pairs</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">k</span></code> or <code class="docutils literal notranslate"><span class="pre">max_dim</span></code> is negative, if <code class="docutils literal notranslate"><span class="pre">filtration</span></code> is not a
+    valid simplex-wise filtration, if <code class="docutils literal notranslate"><span class="pre">filtration_values</span></code> has the
+    wrong length, contains NaN or decreases, or if it is given
+    together with a simplex tree.</p>
+</dd>
+<dt class="field-odd">Warns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>UserWarning</strong> – If <code class="docutils literal notranslate"><span class="pre">absolute=True</span></code> and the duality condition is not satisfied.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>The boundary of a triangle, a circle, has one essential class in each of
+the degrees 0 and 1:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">steenroder</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">circle</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ordinary</span><span class="p">,</span> <span class="n">steenrod</span> <span class="o">=</span> <span class="n">steenroder</span><span class="o">.</span><span class="n">barcodes</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">circle</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">finites</span><span class="p">,</span> <span class="n">infinites</span> <span class="o">=</span> <span class="n">ordinary</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">inf</span><span class="p">)</span> <span class="k">for</span> <span class="n">inf</span> <span class="ow">in</span> <span class="n">infinites</span><span class="p">]</span>
+<span class="go">[1, 1]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="steenroder.barcodes_from_simplex_tree">
+<span class="sig-prename descclassname"><span class="pre">steenroder.</span></span><span class="sig-name descname"><span class="pre">barcodes_from_simplex_tree</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">simplex_tree</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">absolute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#steenroder.barcodes_from_simplex_tree" title="Link to this definition">#</a></dt>
+<dd><p>Compute the ordinary and Sq^k Steenrod persistence barcodes of a
+simplex tree.</p>
+<p>This is the explicit form of <code class="docutils literal notranslate"><span class="pre">barcodes(k,</span> <span class="pre">simplex_tree,</span> <span class="pre">...)</span></code>.
+<code class="docutils literal notranslate"><span class="pre">simplex_tree</span></code> may be a <code class="docutils literal notranslate"><span class="pre">gudhi.SimplexTree</span></code> or any object whose
+<code class="docutils literal notranslate"><span class="pre">get_filtration()</span></code> method yields pairs <code class="docutils literal notranslate"><span class="pre">(simplex,</span> <span class="pre">filtration_value)</span></code>
+in filtration order.  GUDHI itself is not imported.</p>
+<p>The remaining parameters and the return value are those of
+<a class="reference internal" href="#steenroder.barcodes" title="steenroder.barcodes"><code class="xref py py-func docutils literal notranslate"><span class="pre">barcodes()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="steenroder.rips_barcodes">
+<span class="sig-prename descclassname"><span class="pre">steenroder.</span></span><span class="sig-name descname"><span class="pre">rips_barcodes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">distance_matrix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_edge_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">inf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_dimension</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">collapse_edges</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">absolute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_dim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#steenroder.rips_barcodes" title="Link to this definition">#</a></dt>
+<dd><p>Compute the ordinary and Sq^k Steenrod persistence barcodes of a
+Vietoris-Rips filtration.</p>
+<p>The Rips complex is built with GUDHI, which must be installed
+(<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">gudhi</span></code>, or <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;steenroder[gudhi]&quot;</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>k</strong> (<em>int</em>) – Non-negative integer selecting the Steenrod square Sq^k.</p></li>
+<li><p><strong>points</strong> (<em>array-like</em><em> of </em><em>shape</em><em> (</em><em>n_points</em><em>, </em><em>dimension</em><em>) or </em><em>None</em>) – A point cloud.  Exactly one of <code class="docutils literal notranslate"><span class="pre">points</span></code> and <code class="docutils literal notranslate"><span class="pre">distance_matrix</span></code>
+must be given.</p></li>
+<li><p><strong>distance_matrix</strong> (<em>array-like</em><em> of </em><em>shape</em><em> (</em><em>n_points</em><em>, </em><em>n_points</em><em>) or </em><em>None</em>) – A matrix of pairwise distances.</p></li>
+<li><p><strong>max_edge_length</strong> (<em>float</em><em>, </em><em>default inf</em>) – Edges longer than this are left out of the complex.</p></li>
+<li><p><strong>max_dimension</strong> (<em>int</em>) – Largest dimension of the simplices of the Rips complex.  Bars in
+degree <code class="docutils literal notranslate"><span class="pre">d</span></code> are exact only when the complex contains its
+<code class="docutils literal notranslate"><span class="pre">(d</span> <span class="pre">+</span> <span class="pre">1)</span></code>-simplices, so use <code class="docutils literal notranslate"><span class="pre">max_dimension</span> <span class="pre">=</span> <span class="pre">d</span> <span class="pre">+</span> <span class="pre">1</span></code> to study
+degree <code class="docutils literal notranslate"><span class="pre">d</span></code>.  The number of simplices grows quickly with
+<code class="docutils literal notranslate"><span class="pre">max_dimension</span></code> and <code class="docutils literal notranslate"><span class="pre">max_edge_length</span></code>.  Not to be confused with
+<code class="docutils literal notranslate"><span class="pre">max_dim</span></code>, which only truncates the output.</p></li>
+<li><p><strong>collapse_edges</strong> (<em>bool</em><em>, </em><em>default True</em>) – Simplify the 1-skeleton by edge collapse (GUDHI’s
+<code class="docutils literal notranslate"><span class="pre">SimplexTree.collapse_edges</span></code>, repeated until nothing changes)
+before adding the simplices of dimension 2 to <code class="docutils literal notranslate"><span class="pre">max_dimension</span></code>, as
+steenroder 0.1.0 did.  The collapsed filtration is homotopy
+equivalent to the Rips filtration at every scale, so the ordinary
+and Steenrod barcodes in degrees below <code class="docutils literal notranslate"><span class="pre">max_dimension</span></code> are the
+same (up to bars of length zero), and it is usually much smaller.</p></li>
+<li><p><strong>absolute</strong> – As in <a class="reference internal" href="#steenroder.barcodes" title="steenroder.barcodes"><code class="xref py py-func docutils literal notranslate"><span class="pre">barcodes()</span></code></a>.</p></li>
+<li><p><strong>max_dim</strong> – As in <a class="reference internal" href="#steenroder.barcodes" title="steenroder.barcodes"><code class="xref py py-func docutils literal notranslate"><span class="pre">barcodes()</span></code></a>.</p></li>
+<li><p><strong>n_jobs</strong> – As in <a class="reference internal" href="#steenroder.barcodes" title="steenroder.barcodes"><code class="xref py py-func docutils literal notranslate"><span class="pre">barcodes()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>As in <a class="reference internal" href="#steenroder.barcodes" title="steenroder.barcodes"><code class="xref py py-func docutils literal notranslate"><span class="pre">barcodes()</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ordinary, steenrod</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ImportError</strong> – If GUDHI is not installed.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="filtration-constructors">
+<h2>Filtration constructors<a class="headerlink" href="#filtration-constructors" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="steenroder.make_simplices">
+<span class="sig-prename descclassname"><span class="pre">steenroder.</span></span><span class="sig-name descname"><span class="pre">make_simplices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">top_faces</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#steenroder.make_simplices" title="Link to this definition">#</a></dt>
+<dd><p>Return all simplices of the complex generated by the given simplices.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>top_faces</strong> (<em>iterable</em><em> of </em><em>iterables</em><em> of </em><em>int</em>) – Simplices, usually the top-dimensional ones, of a simplicial complex.
+They may have different dimensions, and their vertices may come in
+any order.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>simplices</strong> – Every face of every given simplex, each once, as a sorted tuple,
+in colexicographic order; a filtration of the complex.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list of tuple of int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="steenroder.make_filtration">
+<span class="sig-prename descclassname"><span class="pre">steenroder.</span></span><span class="sig-name descname"><span class="pre">make_filtration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">simplices</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#steenroder.make_filtration" title="Link to this definition">#</a></dt>
+<dd><p>Return a filtration of a simplicial complex.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>simplices</strong> (<em>iterable</em><em> of </em><em>iterables</em><em> of </em><em>int</em>) – The simplices of a simplicial complex, closed under taking faces, in
+any order.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>filtration</strong> – The simplices as sorted tuples, each once, in colexicographic order,
+so that every face comes before its cofaces.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list of tuple of int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="steenroder.cone">
+<span class="sig-prename descclassname"><span class="pre">steenroder.</span></span><span class="sig-name descname"><span class="pre">cone</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">simplices</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#steenroder.cone" title="Link to this definition">#</a></dt>
+<dd><p>Return a filtration of the cone on a simplicial complex.</p>
+<p>The apex is a new vertex, one more than the largest vertex of the
+complex.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>simplices</strong> (<em>iterable</em><em> of </em><em>iterables</em><em> of </em><em>int</em>) – The simplices of a simplicial complex.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>cone</strong> – A filtration of the cone.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list of tuple of int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="steenroder.suspension">
+<span class="sig-prename descclassname"><span class="pre">steenroder.</span></span><span class="sig-name descname"><span class="pre">suspension</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">simplices</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#steenroder.suspension" title="Link to this definition">#</a></dt>
+<dd><p>Return a filtration of the (unreduced) suspension of a simplicial
+complex.</p>
+<p>The two cone points are new vertices, one and two more than the largest
+vertex of the complex.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>simplices</strong> (<em>iterable</em><em> of </em><em>iterables</em><em> of </em><em>int</em>) – The simplices of a simplicial complex.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>suspension</strong> – A filtration of the suspension.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list of tuple of int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="steenroder.sphere">
+<span class="sig-prename descclassname"><span class="pre">steenroder.</span></span><span class="sig-name descname"><span class="pre">sphere</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#steenroder.sphere" title="Link to this definition">#</a></dt>
+<dd><p>Return a filtration of the n-sphere, the boundary of the
+(n + 1)-simplex on the vertices 1, …, n + 2.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>n</strong> (<em>int</em>) – The dimension of the sphere, a non-negative integer.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>sphere</strong> – A filtration of the n-sphere.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list of tuple of int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="steenroder.wedge">
+<span class="sig-prename descclassname"><span class="pre">steenroder.</span></span><span class="sig-name descname"><span class="pre">wedge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">simplices_1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">simplices_2</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#steenroder.wedge" title="Link to this definition">#</a></dt>
+<dd><p>Return a filtration of the wedge of two simplicial complexes.</p>
+<p>The largest vertex of the first complex is identified with the smallest
+vertex of the second; the other vertices of the second complex are
+shifted so as not to meet those of the first.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>simplices_1</strong> (<em>iterable</em><em> of </em><em>iterables</em><em> of </em><em>int</em>) – The simplices of the two simplicial complexes.</p></li>
+<li><p><strong>simplices_2</strong> (<em>iterable</em><em> of </em><em>iterables</em><em> of </em><em>int</em>) – The simplices of the two simplicial complexes.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>wedge</strong> – A filtration of the wedge.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list of tuple of int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">steenroder</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="guide.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">C++ guide</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#barcodes">Barcodes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steenroder.barcodes"><code class="docutils literal notranslate"><span class="pre">barcodes()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steenroder.barcodes_from_simplex_tree"><code class="docutils literal notranslate"><span class="pre">barcodes_from_simplex_tree()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steenroder.rips_barcodes"><code class="docutils literal notranslate"><span class="pre">rips_barcodes()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#filtration-constructors">Filtration constructors</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steenroder.make_simplices"><code class="docutils literal notranslate"><span class="pre">make_simplices()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steenroder.make_filtration"><code class="docutils literal notranslate"><span class="pre">make_filtration()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steenroder.cone"><code class="docutils literal notranslate"><span class="pre">cone()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steenroder.suspension"><code class="docutils literal notranslate"><span class="pre">suspension()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steenroder.sphere"><code class="docutils literal notranslate"><span class="pre">sphere()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#steenroder.wedge"><code class="docutils literal notranslate"><span class="pre">wedge()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2022-2026, the steenroder authors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
