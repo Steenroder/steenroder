@@ -16,7 +16,7 @@ suppress_warnings = ["myst.header"]
 
 # The notebooks are stored without outputs and run at build time.
 # NB_EXECUTION_MODE=off builds without running them; NB_EXCLUDE lists
-# patterns of notebooks not to run (the two under examples/ are slow and
+# patterns of notebooks not to run (those under examples/ are slow and
 # need the packages of requirements.txt marked "examples").
 nb_execution_mode = os.environ.get("NB_EXECUTION_MODE", "cache")
 nb_execution_excludepatterns = os.environ.get("NB_EXCLUDE", "").split()

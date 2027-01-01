@@ -2,10 +2,11 @@ sphinx
 myst-nb
 pydata-sphinx-theme
 ipykernel
-# examples: needed only to run the two notebooks under notebooks/examples
+# examples: needed only to run the notebooks under notebooks/examples
 giotto-tda
 gudhi
 numba
+pandas
 scipy
 scikit-learn
 hdbscan

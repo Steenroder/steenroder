@@ -10,3 +10,4 @@ benchmarks/*.json
 **/__pycache__/
 *.pyc
 docs/_build/
+notebooks/examples/data/
