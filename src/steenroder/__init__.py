@@ -47,7 +47,7 @@ from . import _steenroder_ext as _ext
 from .preprocessing import (cone, make_filtration, make_simplices, sphere,
                             suspension, wedge)
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 __all__ = ["barcodes", "barcodes_from_simplex_tree", "rips_barcodes",
            "make_simplices", "make_filtration", "cone", "suspension",

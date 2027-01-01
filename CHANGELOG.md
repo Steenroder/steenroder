@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 (2027-01-01)
 
 ### Faster
 
@@ -12,6 +12,14 @@
   work. The barcodes do not change. On Vietoris-Rips filtrations with
   10^5 to 10^7 simplices the total time for a Steenrod barcode fell by a
   factor of up to 3.
+
+### Documentation
+
+- Two notebooks with worked examples on public data, under
+  `notebooks/examples`: `earthquakes` (focal mechanisms of the Global CMT
+  catalogue) and `crystal_orientations` (an EBSD map of a nickel
+  superalloy). Each downloads its data when it is run and compares the
+  result with uniformly random data.
 
 ## 1.0.0 (2026-12-27)
 
