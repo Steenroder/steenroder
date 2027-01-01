@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Changelog &#8212; steenroder 1.0.0</title>
+    <title>Changelog &#8212; steenroder 1.1.0</title>
   
   
   
@@ -25,20 +25,20 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="_static/documentation_options.js?v=8d563738"></script>
+    <script src="_static/documentation_options.js?v=fc837d61"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'changelog';</script>
@@ -46,11 +46,11 @@
     <script src="https://cdn.plot.ly/plotly-3.5.0.min.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="prev" title="Cyclo-octane conformation space" href="notebooks/examples/cyclo-octane.html" />
+    <link rel="prev" title="Crystal orientations in a nickel superalloy and Steenrod squares: a worked example" href="notebooks/examples/crystal_orientations.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.0.0" />
+  <meta name="docsearch:version" content="1.1.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -72,7 +72,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="search.html"
@@ -87,7 +88,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -118,7 +119,7 @@
   
   
   
-    <p class="title logo__title">steenroder 1.0.0</p>
+    <p class="title logo__title">steenroder 1.1.0</p>
   
 </a></div>
     
@@ -170,10 +171,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -215,10 +216,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -397,7 +398,33 @@
   <section class="tex2jax_ignore mathjax_ignore" id="changelog">
 <h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">#</a></h1>
 <section id="id1">
-<span id="100-2026-12-27"></span><h2>1.0.0 (2026-12-27)<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<span id="110-2027-01-01"></span><h2>1.1.0 (2027-01-01)<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<section id="faster">
+<h3>Faster<a class="headerlink" href="#faster" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Sq^k of the cocycle representatives is now also computed by a loop over
+the simplices of the target dimension, whose cost grows with the number of
+those simplices and not with the square of the size of the representatives.
+For every dimension the library takes that loop or the previous one, over
+pairs of simplices of a representative, according to an estimate of the
+work. The barcodes do not change. On Vietoris-Rips filtrations with
+10^5 to 10^7 simplices the total time for a Steenrod barcode fell by a
+factor of up to 3.</p></li>
+</ul>
+</section>
+<section id="documentation">
+<h3>Documentation<a class="headerlink" href="#documentation" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Two notebooks with worked examples on public data, under
+<code class="docutils literal notranslate"><span class="pre">notebooks/examples</span></code>: <code class="docutils literal notranslate"><span class="pre">earthquakes</span></code> (focal mechanisms of the Global CMT
+catalogue) and <code class="docutils literal notranslate"><span class="pre">crystal_orientations</span></code> (an EBSD map of a nickel
+superalloy). Each downloads its data when it is run and compares the
+result with uniformly random data.</p></li>
+</ul>
+</section>
+</section>
+<section id="id2">
+<span id="100-2026-12-27"></span><h2>1.0.0 (2026-12-27)<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>A new implementation. The computation is a header-only C++17 library,
 wrapped for Python with nanobind; it replaces the Numba code of 0.1.0. The results agree with 0.1.0
 on every case of the reference tests (see <em>Fixed</em> for the one known
@@ -508,8 +535,8 @@ keywords <code class="docutils literal notranslate"><span class="pre">maxdim</sp
 with an explanation.</p>
 </section>
 </section>
-<section id="id2">
-<span id="010-2022"></span><h2>0.1.0 (2022)<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<section id="id3">
+<span id="010-2022"></span><h2>0.1.0 (2022)<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <p>The original implementation, in Python with Numba.</p>
 </section>
 </section>
@@ -525,12 +552,12 @@ with an explanation.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="notebooks/examples/cyclo-octane.html"
+       href="notebooks/examples/crystal_orientations.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Cyclo-octane conformation space</p>
+        <p class="prev-next-title">Crystal orientations in a nickel superalloy and Steenrod squares: a worked example</p>
       </div>
     </a>
 </div>
@@ -552,14 +579,19 @@ with an explanation.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">1.0.0 (2026-12-27)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">1.1.0 (2027-01-01)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#faster">Faster</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation">Documentation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1.0.0 (2026-12-27)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new">New</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed">Fixed</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kept-from-0-1-0">Kept from 0.1.0</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#migrating-from-0-1-0">Migrating from 0.1.0</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">0.1.0 (2022)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">0.1.0 (2022)</a></li>
 </ul>
   </nav></div>
 
@@ -575,9 +607,9 @@ with an explanation.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -610,7 +642,7 @@ with an explanation.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

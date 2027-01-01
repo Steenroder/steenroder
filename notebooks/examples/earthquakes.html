@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Earthquake focal mechanisms and Steenrod squares: a worked example &#8212; steenroder 1.1.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  
+  <script defer src="../../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../../_static/documentation_options.js?v=fc837d61"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/examples/earthquakes';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdn.plot.ly/plotly-3.5.0.min.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Crystal orientations in a nickel superalloy and Steenrod squares: a worked example" href="crystal_orientations.html" />
+    <link rel="prev" title="Cyclo-octane conformation space" href="cyclo-octane.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">steenroder 1.1.0</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide.html">
+    C++ guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../notebooks.html">
+    Notebooks
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Steenroder/steenroder" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide.html">
+    C++ guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../notebooks.html">
+    Notebooks
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Steenroder/steenroder" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../barcode.html">The regular barcode of persistent relative cohomology</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../st_barcode.html">Steenrod barcode of a filtration of <span class="math notranslate nohighlight">\(\mathbb RP^2\)</span></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../squares.html">Steenrod squares</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rpn.html">Real projective spaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cp2.html">Complex projective space and a wedge of spheres</a></li>
+<li class="toctree-l1"><a class="reference internal" href="flat_Klein_bottle.html">Construct the flat Klein bottle</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="cyclo-octane.html">Cyclo-octane conformation space</a></li>
+
+
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Earthquake focal mechanisms and Steenrod squares: a worked example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="crystal_orientations.html">Crystal orientations in a nickel superalloy and Steenrod squares: a worked example</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../notebooks.html" class="nav-link">Notebooks</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Earthquake focal mechanisms and Steenrod squares: a worked example</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="earthquake-focal-mechanisms-and-steenrod-squares-a-worked-example">
+<h1>Earthquake focal mechanisms and Steenrod squares: a worked example<a class="headerlink" href="#earthquake-focal-mechanisms-and-steenrod-squares-a-worked-example" title="Link to this heading">#</a></h1>
+<p>This notebook goes from a public earthquake catalogue to a Steenrod barcode computation with
+<a class="reference external" href="https://pypi.org/project/steenroder/">steenroder</a>. It is written for a reader from seismology who has met
+persistent homology but not cohomology operations.</p>
+<p><strong>AI disclosure.</strong> This notebook was developed by Claude, an AI system by Anthropic, under the direction of
+one of the steenroder maintainers. It illustrates the use of steenroder in AI-assisted data exploration.</p>
+<p><strong>Status of the result.</strong> This is a worked example, not a discovery. Every class found below is also found
+in uniformly random mechanisms subjected to the same selection (Section 6). The classes belong to the
+<em>space of all possible mechanisms</em>; the catalogue shows them because it covers that space. What the data
+contribute beyond the random comparison is discussed in Section 8.</p>
+<p>Contents: 1 data, 2 from moment tensors to axes, 3 the space of mechanisms, 4 what to expect, 5 method,
+6 results, 7 the dip-slip Klein bottle in coordinates, 8 what the classes say and do not say.</p>
+<p>Requirements: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">steenroder</span> <span class="pre">gudhi</span> <span class="pre">numpy</span> <span class="pre">scipy</span> <span class="pre">pandas</span> <span class="pre">matplotlib</span></code>. Running time: about one minute
+on a laptop, plus a 23 MB download.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">urllib.request</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.spatial.distance</span><span class="w"> </span><span class="kn">import</span> <span class="n">cdist</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">steenroder</span>
+<span class="o">%</span><span class="k">matplotlib</span> inline
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"steenroder"</span><span class="p">,</span> <span class="n">steenroder</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<span class="n">DATA_DIR</span> <span class="o">=</span> <span class="s2">"data"</span>            <span class="c1"># the catalogue file is downloaded here if it is missing</span>
+<span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">DATA_DIR</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>steenroder 1.1.0
+</pre></div>
+</div>
+</div>
+</div>
+<section id="data">
+<span id="1-data"></span><h2>1. Data<a class="headerlink" href="#data" title="Link to this heading">#</a></h2>
+<p>The <a class="reference external" href="https://www.globalcmt.org/CMTfiles.html">Global CMT catalogue</a> holds centroid moment
+tensors of earthquakes since 1976, determined systematically for magnitudes above about 5. The project asks
+users of the catalogue to cite Dziewonski, Chou and Woodhouse 1981
+(<a class="reference external" href="https://doi.org/10.1029/JB086iB04p02825">doi:10.1029/JB086iB04p02825</a>) and Ekström, Nettles and Dziewoński
+2012 (<a class="reference external" href="https://doi.org/10.1016/j.pepi.2012.04.002">doi:10.1016/j.pepi.2012.04.002</a>). The file
+<code class="docutils literal notranslate"><span class="pre">jan76_dec20.ndk</span></code> holds the events from 1976 to 2020, five text lines per event. According to the format
+description distributed with the catalogue (<code class="docutils literal notranslate"><span class="pre">allorder.ndk_explained</span></code>), the fourth line carries the six
+moment-tensor elements <span class="math notranslate nohighlight">\(M_{rr}, M_{tt}, M_{pp}, M_{rt}, M_{rp}, M_{tp}\)</span>, where r is up, t is south and p is
+east, each followed by its standard error, and the fifth line carries the eigenvalues with the plunge and
+azimuth of the three eigenvectors.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">URL</span> <span class="o">=</span> <span class="s2">"https://www.ldeo.columbia.edu/~gcmt/projects/CMT/catalog/jan76_dec20.ndk"</span>
+<span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DATA_DIR</span><span class="p">,</span> <span class="s2">"jan76_dec20.ndk"</span><span class="p">)</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+    <span class="n">request</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">Request</span><span class="p">(</span><span class="n">URL</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">"User-Agent"</span><span class="p">:</span> <span class="s2">"python-urllib"</span><span class="p">})</span>
+    <span class="k">with</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span> <span class="k">as</span> <span class="n">r</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+
+<span class="n">lines</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"replace"</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">%</span> <span class="mi">5</span> <span class="o">==</span> <span class="mi">0</span>
+<span class="n">n_events</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">//</span> <span class="mi">5</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">1</span><span class="p">::</span><span class="mi">2</span><span class="p">]]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">),</span> <span class="mi">5</span><span class="p">)])</span>
+
+<span class="n">M</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">n_events</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>                       <span class="c1"># coordinates: (up, south, east)</span>
+<span class="n">M</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">M</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">M</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">m</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">m</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">m</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span>
+<span class="n">M</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">M</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">m</span><span class="p">[:,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="n">M</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">M</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">m</span><span class="p">[:,</span> <span class="mi">4</span><span class="p">]</span>
+<span class="n">M</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">M</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">m</span><span class="p">[:,</span> <span class="mi">5</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">n_events</span><span class="p">,</span> <span class="s2">"events, from"</span><span class="p">,</span> <span class="n">lines</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">5</span><span class="p">:</span><span class="mi">15</span><span class="p">],</span> <span class="s2">"to"</span><span class="p">,</span> <span class="n">lines</span><span class="p">[</span><span class="o">-</span><span class="mi">5</span><span class="p">][</span><span class="mi">5</span><span class="p">:</span><span class="mi">15</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>56832 events, from 1976/01/01 to 2020/12/31
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="from-moment-tensors-to-axes">
+<span id="2-from-moment-tensors-to-axes"></span><h2>2. From moment tensors to axes<a class="headerlink" href="#from-moment-tensors-to-axes" title="Link to this heading">#</a></h2>
+<p>The deviatoric part of a moment tensor has eigenvalues <span class="math notranslate nohighlight">\(\lambda_1 \ge \lambda_2 \ge \lambda_3\)</span> with sum zero
+and orthogonal eigenvectors: the tension axis T, the null axis B and the pressure axis P. For a pure
+double couple <span class="math notranslate nohighlight">\(\lambda_2 = 0\)</span>; the usual measure of the departure is
+<span class="math notranslate nohighlight">\(\varepsilon = -\lambda_2 / \max(|\lambda_1|, |\lambda_3|)\)</span>. Events with <span class="math notranslate nohighlight">\(|\varepsilon| &lt; 0.2\)</span> are kept, and
+each is reduced to its three axes (its best double couple, without the magnitude).</p>
+<p>As a check of the coordinate conventions, the axes of the first event are compared with the plunges and
+azimuths printed in the fifth line of its catalogue record.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">M_dev</span> <span class="o">=</span> <span class="n">M</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">axis1</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">axis2</span><span class="o">=</span><span class="mi">2</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">/</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">lam</span><span class="p">,</span> <span class="n">vec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="n">M_dev</span><span class="p">)</span>                     <span class="c1"># ascending eigenvalues: P, B, T</span>
+<span class="n">eps</span> <span class="o">=</span> <span class="o">-</span><span class="n">lam</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">lam</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">lam</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]))</span>
+<span class="n">axes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">vec</span><span class="p">[:,</span> <span class="p">:,</span> <span class="p">::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>      <span class="c1"># axes[i] has rows T, B, P in (up, south, east)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plunge_azimuth</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="o">-</span><span class="n">v</span> <span class="k">if</span> <span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">v</span>                        <span class="c1"># point the axis downwards</span>
+    <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arcsin</span><span class="p">(</span><span class="o">-</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">])))),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="o">-</span><span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span> <span class="o">%</span> <span class="mi">360</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"computed  (plunge, azimuth) of T, B, P:"</span><span class="p">,</span> <span class="p">[</span><span class="n">plunge_azimuth</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
+<span class="n">f</span> <span class="o">=</span> <span class="n">lines</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"catalogue (plunge, azimuth) of T, B, P:"</span><span class="p">,</span> <span class="p">[(</span><span class="nb">int</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="mi">3</span><span class="p">])),</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="mi">5</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="mi">6</span><span class="p">])),</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="mi">8</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="mi">9</span><span class="p">]))])</span>
+
+<span class="n">double_couple</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">eps</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.2</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"median |eps| ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">eps</span><span class="p">))),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"; events with |eps| &lt; 0.2:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">double_couple</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>computed  (plunge, azimuth) of T, B, P: [(75, 283), (2, 19), (15, 110)]
+catalogue (plunge, azimuth) of T, B, P: [(75, 283), (2, 19), (15, 110)]
+median |eps| = 0.093 ; events with |eps| &lt; 0.2: 46552
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="the-space-of-mechanisms">
+<span id="3-the-space-of-mechanisms"></span><h2>3. The space of mechanisms<a class="headerlink" href="#the-space-of-mechanisms" title="Link to this heading">#</a></h2>
+<p>Each axis is a line, not an arrow: T and <span class="math notranslate nohighlight">\(-\)</span>T describe the same mechanism. A double couple is therefore an
+orthonormal frame (T, B, P) up to the sign of each vector. Right-handed frames are the rotations SO(3), and
+changing two signs is a rotation by 180° about the third axis, so</p>
+<div class="math notranslate nohighlight">
+\[\{\text{double-couple mechanisms}\} \;=\; SO(3)/D_2 ,\]</div>
+<p>where <span class="math notranslate nohighlight">\(D_2\)</span> is the group of the three half-turns about the axes, together with the identity. Kagan 2013
+(<a class="reference external" href="https://doi.org/10.1093/gji/ggt156">doi:10.1093/gji/ggt156</a>; read as
+<a class="reference external" href="https://arxiv.org/abs/1207.5079">arXiv:1207.5079</a>) describes this case, a double couple whose nodal planes
+are not distinguished, as having <span class="math notranslate nohighlight">\(D_2\)</span> symmetry, the symmetry of an orthorhombic crystal: four rotations
+take one such mechanism to another, and the smallest of them is at most 120°. The quotient is a closed
+three-dimensional manifold. Lifting to unit quaternions identifies it with <span class="math notranslate nohighlight">\(S^3/Q_8\)</span>, the quotient of the
+3-sphere by the quaternion group <span class="math notranslate nohighlight">\(\{\pm 1, \pm i, \pm j, \pm k\}\)</span>, which is also the manifold of complete
+flags in <span class="math notranslate nohighlight">\(\mathbb{R}^3\)</span> (Ayzenberg and Gugnin 2024,
+<a class="reference external" href="https://doi.org/10.1134/s0081543824020019">doi:10.1134/S0081543824020019</a>; read as
+<a class="reference external" href="https://arxiv.org/abs/1912.11324">arXiv:1912.11324</a>, Section 1). Neither paper computes cohomology or
+Steenrod squares of this space.</p>
+<p><strong>Embedding.</strong> To compute with mechanisms as points of a Euclidean space, each axis <span class="math notranslate nohighlight">\(v\)</span> is replaced by the
+projector <span class="math notranslate nohighlight">\(vv^{\mathsf T}\)</span>, which does not see the sign of <span class="math notranslate nohighlight">\(v\)</span>. The three projectors of a mechanism give a
+point of <span class="math notranslate nohighlight">\(\mathbb{R}^{18}\)</span>, and two mechanisms have the same image exactly when they are equal. Distances
+below are Euclidean distances in this embedding. The next cell relates them to rotation angles.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">iu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">triu_indices</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">weight</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">iu</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">iu</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>   <span class="c1"># so that the Euclidean norm is the Frobenius norm</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">embed</span><span class="p">(</span><span class="n">frames</span><span class="p">):</span>
+    <span class="c1"># (n, 3, 3) frames with rows T, B, P  -&gt;  (n, 18): the three projectors</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([(</span><span class="n">frames</span><span class="p">[:,</span> <span class="n">i</span><span class="p">,</span> <span class="p">:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">frames</span><span class="p">[:,</span> <span class="n">i</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">:])[:,</span> <span class="n">iu</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">iu</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span> <span class="o">*</span> <span class="n">weight</span>
+                           <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">uniform_rotations</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+    <span class="c1"># uniformly distributed rotation matrices, from uniform unit quaternions</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">4</span><span class="p">));</span> <span class="n">q</span> <span class="o">/=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">q</span><span class="o">.</span><span class="n">T</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="mi">1</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">c</span> <span class="o">*</span> <span class="n">c</span> <span class="o">+</span> <span class="n">d</span> <span class="o">*</span> <span class="n">d</span><span class="p">),</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">b</span> <span class="o">*</span> <span class="n">c</span> <span class="o">-</span> <span class="n">a</span> <span class="o">*</span> <span class="n">d</span><span class="p">),</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">b</span> <span class="o">*</span> <span class="n">d</span> <span class="o">+</span> <span class="n">a</span> <span class="o">*</span> <span class="n">c</span><span class="p">)],</span> <span class="mi">1</span><span class="p">),</span>
+                     <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">b</span> <span class="o">*</span> <span class="n">c</span> <span class="o">+</span> <span class="n">a</span> <span class="o">*</span> <span class="n">d</span><span class="p">),</span> <span class="mi">1</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">b</span> <span class="o">*</span> <span class="n">b</span> <span class="o">+</span> <span class="n">d</span> <span class="o">*</span> <span class="n">d</span><span class="p">),</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">c</span> <span class="o">*</span> <span class="n">d</span> <span class="o">-</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span><span class="p">)],</span> <span class="mi">1</span><span class="p">),</span>
+                     <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">b</span> <span class="o">*</span> <span class="n">d</span> <span class="o">-</span> <span class="n">a</span> <span class="o">*</span> <span class="n">c</span><span class="p">),</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">c</span> <span class="o">*</span> <span class="n">d</span> <span class="o">+</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span><span class="p">),</span> <span class="mi">1</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">b</span> <span class="o">*</span> <span class="n">b</span> <span class="o">+</span> <span class="n">c</span> <span class="o">*</span> <span class="n">c</span><span class="p">)],</span> <span class="mi">1</span><span class="p">)],</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">rotation</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">angle</span><span class="p">):</span>
+    <span class="n">K</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">axis</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">axis</span><span class="p">[</span><span class="mi">1</span><span class="p">]],</span> <span class="p">[</span><span class="n">axis</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">axis</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="p">[</span><span class="o">-</span><span class="n">axis</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">axis</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">0</span><span class="p">]])</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span> <span class="o">*</span> <span class="n">K</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">))</span> <span class="o">*</span> <span class="n">K</span> <span class="o">@</span> <span class="n">K</span>
+
+<span class="c1"># embedding distance between a mechanism and its rotation by a given angle, over 2000 random rotation axes</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">u</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">2000</span><span class="p">,</span> <span class="mi">3</span><span class="p">));</span> <span class="n">u</span> <span class="o">/=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">e0</span> <span class="o">=</span> <span class="n">embed</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)[</span><span class="kc">None</span><span class="p">])</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">deg</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">45</span><span class="p">):</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">embed</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">rotation</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">deg</span><span class="p">))</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">u</span><span class="p">]))</span> <span class="o">-</span> <span class="n">e0</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">deg</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">d</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"rotation angle (deg)"</span><span class="p">,</span> <span class="s2">"min distance"</span><span class="p">,</span> <span class="s2">"median distance"</span><span class="p">,</span> <span class="s2">"max distance"</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rotation angle (deg)</th>
+      <th>min distance</th>
+      <th>median distance</th>
+      <th>max distance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>5</td>
+      <td>0.17</td>
+      <td>0.17</td>
+      <td>0.17</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>10</td>
+      <td>0.35</td>
+      <td>0.35</td>
+      <td>0.35</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>15</td>
+      <td>0.52</td>
+      <td>0.52</td>
+      <td>0.52</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>20</td>
+      <td>0.68</td>
+      <td>0.69</td>
+      <td>0.69</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>30</td>
+      <td>1.00</td>
+      <td>1.01</td>
+      <td>1.01</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>45</td>
+      <td>1.41</td>
+      <td>1.44</td>
+      <td>1.45</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="what-to-expect">
+<span id="4-what-to-expect"></span><h2>4. What to expect<a class="headerlink" href="#what-to-expect" title="Link to this heading">#</a></h2>
+<p>All cohomology below has coefficients in <span class="math notranslate nohighlight">\(\mathbb{F}_2\)</span>. The <strong>Betti numbers</strong> <span class="math notranslate nohighlight">\(b_0, b_1, b_2, \dots\)</span> count
+independent classes in each degree; these are what ordinary persistent homology reports. The <strong>Steenrod
+square</strong> <span class="math notranslate nohighlight">\(Sq^1\)</span> is a natural map <span class="math notranslate nohighlight">\(H^1 \to H^2\)</span> (and <span class="math notranslate nohighlight">\(H^2 \to H^3\)</span>) and its rank is one more number attached
+to the space. <span class="math notranslate nohighlight">\(Sq^1\)</span> is the Bockstein homomorphism: its rank from <span class="math notranslate nohighlight">\(H^1\)</span> to <span class="math notranslate nohighlight">\(H^2\)</span> equals the number of
+<span class="math notranslate nohighlight">\(\mathbb{Z}/2\)</span> summands in the integral cohomology group <span class="math notranslate nohighlight">\(H^2(X; \mathbb{Z})\)</span>. In degree 1 it is also the cup
+square, <span class="math notranslate nohighlight">\(Sq^1 x = x \smile x\)</span>.</p>
+<p><strong>All mechanisms, <span class="math notranslate nohighlight">\(S^3/Q_8\)</span>.</strong> The fundamental group is <span class="math notranslate nohighlight">\(Q_8\)</span>, so
+<span class="math notranslate nohighlight">\(H_1(X;\mathbb{Z}) = Q_8^{\mathrm{ab}} = \mathbb{Z}/2 \oplus \mathbb{Z}/2\)</span>, and by Poincaré duality
+<span class="math notranslate nohighlight">\(H^2(X;\mathbb{Z}) = \mathbb{Z}/2 \oplus \mathbb{Z}/2\)</span>. Hence the Betti numbers over <span class="math notranslate nohighlight">\(\mathbb{F}_2\)</span> are
+1, 2, 2, 1, and <span class="math notranslate nohighlight">\(Sq^1 : H^1 \to H^2\)</span> has rank 2. The manifold is orientable, so <span class="math notranslate nohighlight">\(Sq^1 : H^2 \to H^3\)</span> is zero.</p>
+<p><strong>Dip-slip mechanisms, a Klein bottle.</strong> Take the mechanisms whose null axis B is horizontal (pure thrust
+and normal faulting, at any dip). B is a horizontal line: a circle of choices, parametrised by its azimuth
+modulo 180°. T is then a line in the vertical plane perpendicular to B: a second circle of choices. Turning B
+through 180° returns the same line B but reverses the horizontal direction of that vertical plane, so the
+circle of T directions comes back reflected. A circle bundle over a circle with a reflection as monodromy is
+a Klein bottle: Betti numbers 1, 2, 1 and <span class="math notranslate nohighlight">\(Sq^1 : H^1 \to H^2\)</span> of rank 1. A torus has the same Betti numbers
+over <span class="math notranslate nohighlight">\(\mathbb{F}_2\)</span> and <span class="math notranslate nohighlight">\(Sq^1 = 0\)</span>; ordinary <span class="math notranslate nohighlight">\(\mathbb{F}_2\)</span> barcodes cannot tell the two apart. Section 7
+draws this Klein bottle.</p>
+<p>These expected values are derived here from standard facts and are stated without a reference for the
+earthquake setting.</p>
+</section>
+<section id="method">
+<span id="5-method"></span><h2>5. Method<a class="headerlink" href="#method" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Draw a random sample of events and embed it in <span class="math notranslate nohighlight">\(\mathbb{R}^{18}\)</span>.</p></li>
+<li><p>Choose landmarks by the greedy max-min rule (each new landmark is the sample point farthest from the
+landmarks chosen so far). Landmarks cover the <em>support</em> of the data evenly and ignore how densely each
+region is populated.</p></li>
+<li><p>For a scale <span class="math notranslate nohighlight">\(R\)</span>, build the Vietoris–Rips complex on the landmarks with all edges of length at most <span class="math notranslate nohighlight">\(R\)</span>,
+and compute the Betti numbers of this complex and the rank of <span class="math notranslate nohighlight">\(Sq^1\)</span> on its cohomology. With
+<code class="docutils literal notranslate"><span class="pre">steenroder.rips_barcodes</span></code> in its default (relative) convention, these are the numbers of essential bars
+of the ordinary and of the Steenrod barcode of the filtration truncated at <span class="math notranslate nohighlight">\(R\)</span>. Degree <span class="math notranslate nohighlight">\(d\)</span> is exact when
+the complex contains simplices up to dimension <span class="math notranslate nohighlight">\(d + 1\)</span>.</p></li>
+<li><p>Repeat over a range of scales and three landmark seeds. A value counts only if it is stable over several
+consecutive scales and all seeds.</p></li>
+<li><p>Repeat everything with <strong>uniformly random mechanisms</strong> in place of the catalogue, under the same
+selection rule, sample size and landmark count.</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">maxmin</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">seed</span><span class="p">):</span>
+    <span class="c1"># greedy max-min landmarks; returns their indices and the covering radius</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)))]</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">X</span> <span class="o">-</span> <span class="n">X</span><span class="p">[</span><span class="n">idx</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">j</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">d</span><span class="p">));</span> <span class="n">idx</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">X</span> <span class="o">-</span> <span class="n">X</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">idx</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">scan</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">n_landmarks</span><span class="p">,</span> <span class="n">seed</span><span class="p">,</span> <span class="n">scales</span><span class="p">,</span> <span class="n">max_dimension</span><span class="p">):</span>
+    <span class="c1"># Betti numbers and ranks of Sq^1 of the Rips complex on the landmarks, at each scale</span>
+    <span class="n">L</span><span class="p">,</span> <span class="n">cover</span> <span class="o">=</span> <span class="n">maxmin</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">n_landmarks</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span>
+    <span class="n">D</span> <span class="o">=</span> <span class="n">cdist</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">L</span><span class="p">],</span> <span class="n">X</span><span class="p">[</span><span class="n">L</span><span class="p">])</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">R</span> <span class="ow">in</span> <span class="n">scales</span><span class="p">:</span>
+        <span class="n">ordinary</span><span class="p">,</span> <span class="n">steenrod</span> <span class="o">=</span> <span class="n">steenroder</span><span class="o">.</span><span class="n">rips_barcodes</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">distance_matrix</span><span class="o">=</span><span class="n">D</span><span class="p">,</span> <span class="n">max_edge_length</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">R</span><span class="p">),</span>
+                                                      <span class="n">max_dimension</span><span class="o">=</span><span class="n">max_dimension</span><span class="p">)</span>
+        <span class="n">betti</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">ordinary</span><span class="p">[</span><span class="mi">1</span><span class="p">]][:</span><span class="n">max_dimension</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">max_dimension</span>
+        <span class="n">sq</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">steenrod</span><span class="p">[</span><span class="mi">1</span><span class="p">]][:</span><span class="n">max_dimension</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">max_dimension</span>
+        <span class="n">row</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"seed"</span><span class="p">:</span> <span class="n">seed</span><span class="p">,</span> <span class="s2">"covering radius"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">cover</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">R</span><span class="p">),</span> <span class="mi">2</span><span class="p">)}</span>
+        <span class="n">row</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="sa">f</span><span class="s2">"b</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">betti</span><span class="p">[</span><span class="n">d</span><span class="p">]</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_dimension</span><span class="p">)})</span>
+        <span class="n">row</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="sa">f</span><span class="s2">"rank Sq1 into H</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="n">sq</span><span class="p">[</span><span class="n">d</span><span class="p">]</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">max_dimension</span><span class="p">)})</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">rows</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">experiment</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span> <span class="n">null_frames</span><span class="p">,</span> <span class="n">n_sample</span><span class="p">,</span> <span class="n">n_landmarks</span><span class="p">,</span> <span class="n">scales</span><span class="p">,</span> <span class="n">max_dimension</span><span class="p">,</span> <span class="n">rng_seed</span><span class="p">):</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">rng_seed</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"catalogue"</span><span class="p">,</span> <span class="s2">"uniform"</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+            <span class="n">frames</span> <span class="o">=</span> <span class="p">(</span><span class="n">pool</span><span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">pool</span><span class="p">),</span> <span class="n">n_sample</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span> <span class="k">if</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"catalogue"</span>
+                      <span class="k">else</span> <span class="n">null_frames</span><span class="p">(</span><span class="n">n_sample</span><span class="p">,</span> <span class="n">rng</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">scan</span><span class="p">(</span><span class="n">embed</span><span class="p">(</span><span class="n">frames</span><span class="p">),</span> <span class="n">n_landmarks</span><span class="p">,</span> <span class="n">seed</span><span class="p">,</span> <span class="n">scales</span><span class="p">,</span> <span class="n">max_dimension</span><span class="p">):</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"source"</span><span class="p">:</span> <span class="n">source</span><span class="p">,</span> <span class="o">**</span><span class="n">row</span><span class="p">})</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">stable</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">expected</span><span class="p">):</span>
+    <span class="c1"># scales at which all three seeds give exactly the expected values, per source</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">source</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"source"</span><span class="p">):</span>
+        <span class="n">ok</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">hit</span><span class="o">=</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">expected</span><span class="p">)]</span> <span class="o">==</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">expected</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"scale"</span><span class="p">)[</span><span class="s2">"hit"</span><span class="p">]</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">source</span><span class="p">]</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">s</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">ok</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">ok</span><span class="p">])</span> <span class="ow">or</span> <span class="s2">"none"</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"scales where all three seeds give "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">expected</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="results">
+<span id="6-results"></span><h2>6. Results<a class="headerlink" href="#results" title="Link to this heading">#</a></h2>
+<section id="all-double-couple-mechanisms">
+<span id="61-all-double-couple-mechanisms"></span><h3>6.1 All double-couple mechanisms<a class="headerlink" href="#all-double-couple-mechanisms" title="Link to this heading">#</a></h3>
+<p>Samples of 20,000 events, 1,500 landmarks, simplices up to dimension 4 (so that degrees 0 to 3 are exact).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pool_all</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="n">double_couple</span><span class="p">]</span>
+<span class="n">scales_all</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.60</span><span class="p">,</span> <span class="mf">1.151</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">)</span>
+<span class="n">res_all</span> <span class="o">=</span> <span class="n">experiment</span><span class="p">(</span><span class="n">pool_all</span><span class="p">,</span> <span class="n">uniform_rotations</span><span class="p">,</span> <span class="n">n_sample</span><span class="o">=</span><span class="mi">20000</span><span class="p">,</span> <span class="n">n_landmarks</span><span class="o">=</span><span class="mi">1500</span><span class="p">,</span>
+                     <span class="n">scales</span><span class="o">=</span><span class="n">scales_all</span><span class="p">,</span> <span class="n">max_dimension</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">rng_seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">expected_all</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"b0"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"b1"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"b2"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"b3"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"rank Sq1 into H2"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"rank Sq1 into H3"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stable</span><span class="p">(</span><span class="n">res_all</span><span class="p">,</span> <span class="n">expected_all</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+<span class="n">res_all</span><span class="p">[</span><span class="n">res_all</span><span class="o">.</span><span class="n">seed</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"seed"</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s2">"source"</span><span class="p">,</span> <span class="s2">"scale"</span><span class="p">])</span><span class="o">.</span><span class="n">unstack</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">swaplevel</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">sort_remaining</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>catalogue          1.00, 1.05, 1.10, 1.15
+uniform      0.95, 1.00, 1.05, 1.10, 1.15
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead tr th {
+        text-align: left;
+    }
+
+    .dataframe thead tr:last-of-type th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr>
+      <th>source</th>
+      <th colspan="7" halign="left">catalogue</th>
+      <th colspan="7" halign="left">uniform</th>
+    </tr>
+    <tr>
+      <th></th>
+      <th>covering radius</th>
+      <th>b0</th>
+      <th>b1</th>
+      <th>b2</th>
+      <th>b3</th>
+      <th>rank Sq1 into H2</th>
+      <th>rank Sq1 into H3</th>
+      <th>covering radius</th>
+      <th>b0</th>
+      <th>b1</th>
+      <th>b2</th>
+      <th>b3</th>
+      <th>rank Sq1 into H2</th>
+      <th>rank Sq1 into H3</th>
+    </tr>
+    <tr>
+      <th>scale</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0.60</th>
+      <td>0.357</td>
+      <td>1</td>
+      <td>482</td>
+      <td>40</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.366</td>
+      <td>1</td>
+      <td>578</td>
+      <td>25</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>0.65</th>
+      <td>0.357</td>
+      <td>1</td>
+      <td>115</td>
+      <td>135</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0.366</td>
+      <td>1</td>
+      <td>36</td>
+      <td>148</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>0.70</th>
+      <td>0.357</td>
+      <td>1</td>
+      <td>9</td>
+      <td>231</td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0.366</td>
+      <td>1</td>
+      <td>2</td>
+      <td>374</td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>0.75</th>
+      <td>0.357</td>
+      <td>1</td>
+      <td>2</td>
+      <td>179</td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0.366</td>
+      <td>1</td>
+      <td>2</td>
+      <td>212</td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>0.80</th>
+      <td>0.357</td>
+      <td>1</td>
+      <td>2</td>
+      <td>96</td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0.366</td>
+      <td>1</td>
+      <td>2</td>
+      <td>41</td>
+      <td>1</td>
+      <td>2</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>0.85</th>
+      <td>0.357</td>
+      <td>1</td>
+      <td>2</td>
+      <td>22</td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0.366</td>
+      <td>1</td>
+      <td>2</td>
+      <td>2</td>
+      <td>1</td>
+      <td>2</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>0.90</th>
+      <td>0.357</td>
+      <td>1</td>
+      <td>2</td>
+      <td>8</td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0.366</td>
+      <td>1</td>
+      <td>2</td>
+      <td>2</td>
+      <td>1</td>
+      <td>2</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>0.95</th>
+      <td>0.357</td>
+      <td>1</td>
+      <td>2</td>
+      <td>2</td>
+      <td>0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0.366</td>
+      <td>1</td>
+      <td>2</td>
+      <td>2</td>
+      <td>1</td>
+      <td>2</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1.00</th>
+      <td>0.357</td>
+      <td>1</td>
+      <td>2</td>
+      <td>2</td>
+      <td>1</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0.366</td>
+      <td>1</td>
+      <td>2</td>
+      <td>2</td>
+      <td>1</td>
+      <td>2</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1.05</th>
+      <td>0.357</td>
+      <td>1</td>
+      <td>2</td>
+      <td>2</td>
+      <td>1</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0.366</td>
+      <td>1</td>
+      <td>2</td>
+      <td>2</td>
+      <td>1</td>
+      <td>2</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1.10</th>
+      <td>0.357</td>
+      <td>1</td>
+      <td>2</td>
+      <td>2</td>
+      <td>1</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0.366</td>
+      <td>1</td>
+      <td>2</td>
+      <td>2</td>
+      <td>1</td>
+      <td>2</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1.15</th>
+      <td>0.357</td>
+      <td>1</td>
+      <td>2</td>
+      <td>2</td>
+      <td>1</td>
+      <td>2</td>
+      <td>0</td>
+      <td>0.366</td>
+      <td>1</td>
+      <td>2</td>
+      <td>2</td>
+      <td>1</td>
+      <td>2</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="dip-slip-mechanisms">
+<span id="62-dip-slip-mechanisms"></span><h3>6.2 Dip-slip mechanisms<a class="headerlink" href="#dip-slip-mechanisms" title="Link to this heading">#</a></h3>
+<p>Events whose B axis plunges less than 15°. The uniform comparison uses uniformly random mechanisms that
+pass the same rule. Samples of 5,000, 400 landmarks, simplices up to dimension 3 (degrees 0 to 2 exact).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">b_plunge</span><span class="p">(</span><span class="n">frames</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arcsin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">frames</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">uniform_dip_slip</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">while</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">len</span><span class="p">,</span> <span class="n">out</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="n">uniform_rotations</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">n</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="n">b_plunge</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">15</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">out</span><span class="p">)[:</span><span class="n">n</span><span class="p">]</span>
+
+<span class="n">dip_slip</span> <span class="o">=</span> <span class="n">double_couple</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">b_plunge</span><span class="p">(</span><span class="n">axes</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">15</span><span class="p">)</span>
+<span class="n">pool_ds</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="n">dip_slip</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"dip-slip events:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">pool_ds</span><span class="p">))</span>
+<span class="n">scales_ds</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">0.50</span><span class="p">,</span> <span class="mf">1.301</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">)</span>
+<span class="n">res_ds</span> <span class="o">=</span> <span class="n">experiment</span><span class="p">(</span><span class="n">pool_ds</span><span class="p">,</span> <span class="n">uniform_dip_slip</span><span class="p">,</span> <span class="n">n_sample</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span> <span class="n">n_landmarks</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span>
+                    <span class="n">scales</span><span class="o">=</span><span class="n">scales_ds</span><span class="p">,</span> <span class="n">max_dimension</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">rng_seed</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">expected_ds</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"b0"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"b1"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"b2"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"rank Sq1 into H2"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stable</span><span class="p">(</span><span class="n">res_ds</span><span class="p">,</span> <span class="n">expected_ds</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>dip-slip events: 22532
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>catalogue    0.95, 1.00, 1.05, 1.10, 1.15, 1.20, 1.25, 1.30
+uniform      0.95, 1.00, 1.05, 1.10, 1.15, 1.20, 1.25, 1.30
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_scan</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">expected</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">ymax</span><span class="o">=</span><span class="mi">6</span><span class="p">):</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">columns</span><span class="p">),</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">2.6</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">columns</span><span class="p">),</span> <span class="mf">2.9</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+    <span class="n">style</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"catalogue"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"#1f5fa8"</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"-"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">),</span>
+             <span class="s2">"uniform"</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"#6b6b6b"</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.1</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">5</span><span class="p">)}</span>
+    <span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axs</span><span class="p">,</span> <span class="n">columns</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">expected</span><span class="p">[</span><span class="n">col</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#c0392b"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">source</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"uniform"</span><span class="p">,</span> <span class="s2">"catalogue"</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">seed</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="o">.</span><span class="n">source</span> <span class="o">==</span> <span class="n">source</span><span class="p">]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"seed"</span><span class="p">):</span>
+                <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s2">"scale"</span><span class="p">],</span> <span class="n">g</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">upper</span><span class="o">=</span><span class="n">ymax</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">),</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+                        <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2"> (3 landmark seeds)"</span> <span class="k">if</span> <span class="n">seed</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">style</span><span class="p">[</span><span class="n">source</span><span class="p">])</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">ymax</span> <span class="o">+</span> <span class="mf">0.7</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">ymax</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">col</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"b"</span><span class="p">,</span> <span class="s2">"Betti number b"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">col</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"b"</span> <span class="k">else</span> <span class="n">col</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"Sq1"</span><span class="p">,</span> <span class="s2">"Sq$^1$"</span><span class="p">),</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"scale R"</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">f</span><span class="s2">"value (clipped at </span><span class="si">{</span><span class="n">ymax</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="n">handles</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get_legend_handles_labels</span><span class="p">()</span>
+    <span class="n">handles</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">plt</span><span class="o">.</span><span class="n">Line2D</span><span class="p">([],</span> <span class="p">[],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#c0392b"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">":"</span><span class="p">));</span> <span class="n">labels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"expected for the space"</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">handles</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"outside lower center"</span><span class="p">,</span> <span class="n">ncols</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">fig</span>
+
+<span class="n">fig</span> <span class="o">=</span> <span class="n">plot_scan</span><span class="p">(</span><span class="n">res_all</span><span class="p">,</span> <span class="p">[</span><span class="s2">"b1"</span><span class="p">,</span> <span class="s2">"b2"</span><span class="p">,</span> <span class="s2">"b3"</span><span class="p">,</span> <span class="s2">"rank Sq1 into H2"</span><span class="p">],</span> <span class="n">expected_all</span><span class="p">,</span>
+                <span class="s2">"All double-couple mechanisms: the catalogue and uniform mechanisms agree with $S^3/Q_8$"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">fig</span> <span class="o">=</span> <span class="n">plot_scan</span><span class="p">(</span><span class="n">res_ds</span><span class="p">,</span> <span class="p">[</span><span class="s2">"b1"</span><span class="p">,</span> <span class="s2">"b2"</span><span class="p">,</span> <span class="s2">"rank Sq1 into H2"</span><span class="p">],</span> <span class="n">expected_ds</span><span class="p">,</span>
+                <span class="s2">"Dip-slip mechanisms: the catalogue and uniform mechanisms agree with the Klein bottle"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/e83378d0d063e4e183424d176373c35df12bc43b38eee8624a6953e41251a6f7.png" src="../../_images/e83378d0d063e4e183424d176373c35df12bc43b38eee8624a6953e41251a6f7.png" />
+<img alt="../../_images/781bbe6fa0ca2b60455589bcae93245b58edb1876831070820291a68fc5fcad0.png" src="../../_images/781bbe6fa0ca2b60455589bcae93245b58edb1876831070820291a68fc5fcad0.png" />
+</div>
+</div>
+<p>Reading the plots: at small scales the complex is a cloud of disconnected or loosely connected landmarks
+and the numbers are large and unstable; at large scales the complex fills in and everything collapses. In
+between there is a range of scales in which all seeds return the values of the expected manifold. The
+catalogue and the uniform mechanisms reach the same values over overlapping ranges of scales.</p>
+</section>
+</section>
+<section id="the-dip-slip-klein-bottle-in-coordinates">
+<span id="7-the-dip-slip-klein-bottle-in-coordinates"></span><h2>7. The dip-slip Klein bottle in coordinates<a class="headerlink" href="#the-dip-slip-klein-bottle-in-coordinates" title="Link to this heading">#</a></h2>
+<p>For a mechanism with (nearly) horizontal B axis, let <span class="math notranslate nohighlight">\(\alpha \in [0°, 180°)\)</span> be the azimuth of B and let
+<span class="math notranslate nohighlight">\(\theta \in [0°, 180°)\)</span> be the angle of the T axis within the vertical plane perpendicular to B, measured
+from the horizontal direction <span class="math notranslate nohighlight">\(n = \mathrm{up} \times B\)</span>. Then <span class="math notranslate nohighlight">\(\theta \approx 90°\)</span> is a vertical T axis
+(thrust faulting on planes dipping about 45°), <span class="math notranslate nohighlight">\(\theta \approx 0° \equiv 180°\)</span> is a horizontal T axis (normal
+faulting), and the values between are thrust or normal faulting on steep or shallow planes, with
+<span class="math notranslate nohighlight">\(\theta &lt; 90°\)</span> and <span class="math notranslate nohighlight">\(\theta &gt; 90°\)</span> distinguishing the two possible dip directions.</p>
+<p>The square <span class="math notranslate nohighlight">\([0°,180°) \times [0°,180°)\)</span> closes up as follows: top and bottom edges are glued directly
+(<span class="math notranslate nohighlight">\(\theta\)</span> is an angle of a line), and the right edge is glued to the left edge <strong>with a flip</strong>
+<span class="math notranslate nohighlight">\(\theta \mapsto 180° - \theta\)</span>, because reversing the arrow on B reverses <span class="math notranslate nohighlight">\(n\)</span>. That flip is what makes the
+surface a Klein bottle instead of a torus.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">klein_coordinates</span><span class="p">(</span><span class="n">frames</span><span class="p">):</span>
+    <span class="n">T</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="n">frames</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">frames</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="n">alpha</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">B</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">],</span> <span class="o">-</span><span class="n">B</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]))</span>          <span class="c1"># azimuth of B, clockwise from north</span>
+    <span class="n">flip</span> <span class="o">=</span> <span class="p">(</span><span class="n">alpha</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">alpha</span> <span class="o">&gt;=</span> <span class="mi">180</span><span class="p">)</span>                        <span class="c1"># choose the arrow on B with azimuth in [0, 180)</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">flip</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">],</span> <span class="o">-</span><span class="n">B</span><span class="p">,</span> <span class="n">B</span><span class="p">);</span> <span class="n">alpha</span> <span class="o">=</span> <span class="n">alpha</span> <span class="o">%</span> <span class="mi">180</span>
+    <span class="n">bh</span> <span class="o">=</span> <span class="n">B</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">B</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># horizontal unit vector (south, east)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="o">-</span><span class="n">bh</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">bh</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>                <span class="c1"># up x B, horizontal</span>
+    <span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">T</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">(</span><span class="n">T</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:]</span> <span class="o">*</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">)))</span> <span class="o">%</span> <span class="mi">180</span>
+    <span class="k">return</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">theta</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">7.4</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">frames</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">((</span><span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">pool_ds</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Catalogue, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">pool_ds</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> dip-slip events"</span><span class="p">),</span>
+                         <span class="p">(</span><span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">uniform_dip_slip</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">pool_ds</span><span class="p">),</span> <span class="n">rng</span><span class="p">),</span> <span class="s2">"Uniform mechanisms, same number"</span><span class="p">)):</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="n">klein_coordinates</span><span class="p">(</span><span class="n">frames</span><span class="p">)</span>
+    <span class="n">H</span><span class="p">,</span> <span class="n">xe</span><span class="p">,</span> <span class="n">ye</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">histogram2d</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">36</span><span class="p">,</span> <span class="nb">range</span><span class="o">=</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">180</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">180</span><span class="p">]])</span>
+    <span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span><span class="n">xe</span><span class="p">,</span> <span class="n">ye</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"azimuth of B axis (deg, mod 180)"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">181</span><span class="p">,</span> <span class="mi">45</span><span class="p">));</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">181</span><span class="p">,</span> <span class="mi">45</span><span class="p">));</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">"- empty 5-degree cells:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">H</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"angle of T axis from horizontal (deg)"</span><span class="p">)</span>
+<span class="n">cb</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axs</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.85</span><span class="p">,</span> <span class="n">ticks</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]);</span> <span class="n">cb</span><span class="o">.</span><span class="n">set_label</span><span class="p">(</span><span class="s2">"events per 5° × 5° cell"</span><span class="p">)</span>
+<span class="n">cb</span><span class="o">.</span><span class="n">ax</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">([</span><span class="s2">"≤1"</span><span class="p">,</span> <span class="s2">"10"</span><span class="p">,</span> <span class="s2">"100"</span><span class="p">,</span> <span class="s2">"1000"</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Catalogue, 22,532 dip-slip events - empty 5-degree cells: 9 of 1296
+Uniform mechanisms, same number - empty 5-degree cells: 0 of 1296
+</pre></div>
+</div>
+<img alt="../../_images/53595bda8560838f5dd67753764fdf7d856a8c19a280846c406c48900a1ae20c.png" src="../../_images/53595bda8560838f5dd67753764fdf7d856a8c19a280846c406c48900a1ae20c.png" />
+</div>
+</div>
+<p>The catalogue is far from uniform on the Klein bottle. Thrust mechanisms concentrate in a band near
+<span class="math notranslate nohighlight">\(\theta \approx 105°\)</span>, a T axis plunging about 75°, which corresponds to nodal planes dipping about 30° and
+60°. Normal mechanisms lie near <span class="math notranslate nohighlight">\(\theta = 0° \equiv 180°\)</span>. The regions around <span class="math notranslate nohighlight">\(\theta = 45°\)</span> and
+<span class="math notranslate nohighlight">\(\theta = 135°\)</span> (one nodal plane vertical, the other horizontal) are thinly populated, and a few 5° cells
+there are empty (count printed above).
+The topological computation of Section 6 is blind to these densities by design (max-min landmarks); it
+only records that the sparsely populated regions are populated enough for the surface to close up.</p>
+</section>
+<section id="what-the-classes-say-and-what-they-do-not">
+<span id="8-what-the-classes-say-and-what-they-do-not"></span><h2>8. What the classes say, and what they do not<a class="headerlink" href="#what-the-classes-say-and-what-they-do-not" title="Link to this heading">#</a></h2>
+<p><strong>What is established.</strong> At the resolution of the landmarks (covering radius about 0.36 in the embedding for
+the full catalogue and 0.37 for the dip-slip events; see the table in Section 3 for the corresponding
+rotation angles), the support of the Global CMT double-couple mechanisms has the <span class="math notranslate nohighlight">\(\mathbb{F}_2\)</span> Betti numbers
+1, 2, 2, 1 and <span class="math notranslate nohighlight">\(Sq^1\)</span> of rank 2 expected of <span class="math notranslate nohighlight">\(S^3/Q_8\)</span>, and the dip-slip events have the Betti numbers 1, 2, 1
+and <span class="math notranslate nohighlight">\(Sq^1\)</span> of rank 1 expected of a Klein bottle.</p>
+<p><strong>What <span class="math notranslate nohighlight">\(Sq^1\)</span> adds to the Betti numbers.</strong></p>
+<ul class="simple">
+<li><p>For the dip-slip events, Betti numbers 1, 2, 1 over <span class="math notranslate nohighlight">\(\mathbb{F}_2\)</span> fit both a torus and a Klein bottle.
+<span class="math notranslate nohighlight">\(Sq^1 \ne 0\)</span> excludes the torus. Concretely: there is no way to describe all dip-slip mechanisms
+continuously by two independent angles; any such parametrisation needs a seam with a flip, like the one
+in Section 7. The familiar ambiguity between a strike and the strike plus 180° is this flip.</p></li>
+<li><p>For the full catalogue, <span class="math notranslate nohighlight">\(Sq^1\)</span> of rank 2 says that both degree-1 classes come from 2-torsion: each
+corresponds to a loop of mechanisms (a half-turn about one of the axes) that is not contractible but
+becomes trivial in homology when traversed twice. A space with the same Betti numbers and no such torsion,
+for example a connected sum of two copies of <span class="math notranslate nohighlight">\(S^1 \times S^2\)</span>, has <span class="math notranslate nohighlight">\(Sq^1 = 0\)</span>. In this sense the rank of
+<span class="math notranslate nohighlight">\(Sq^1\)</span> is a homological trace of the <span class="math notranslate nohighlight">\(D_2\)</span> symmetry of the double couple.</p></li>
+</ul>
+<p><strong>What is not established.</strong></p>
+<ul class="simple">
+<li><p>Nothing here is a finding about the Earth. Uniformly random mechanisms give the same numbers. The classes
+are properties of the space of mechanisms, fixed by the symmetry of the double couple and, for the
+Klein bottle, by the selection rule “B horizontal”. The only empirical content is coverage: the catalogue
+contains mechanisms of every type at this resolution.</p></li>
+<li><p>The computation does not see density. Tectonic information lies in how unevenly the space is populated
+(Section 7), which max-min landmarks deliberately discard.</p></li>
+<li><p>The Betti numbers and one rank do not identify a manifold. They are consistent with <span class="math notranslate nohighlight">\(S^3/Q_8\)</span> and with the
+Klein bottle, and they exclude specific alternatives; they do not prove a homeomorphism.</p></li>
+<li><p>The values hold over a range of scales (printed in Section 6) and for three landmark seeds. No formal
+statistical test was made.</p></li>
+</ul>
+<p><strong>Where a discovery could come from.</strong> A Steenrod class would be a finding about the data if it appeared in a
+subset selected without reference to the mechanism (by region, depth or time) <em>and</em> were absent from uniform
+mechanisms under the same selection, or conversely if a subset failed to show a class that uniform
+mechanisms have and the ordinary barcode did not already show the difference.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="cyclo-octane.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Cyclo-octane conformation space</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="crystal_orientations.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Crystal orientations in a nickel superalloy and Steenrod squares: a worked example</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data">1. Data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-moment-tensors-to-axes">2. From moment tensors to axes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-space-of-mechanisms">3. The space of mechanisms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-expect">4. What to expect</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#method">5. Method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#results">6. Results</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#all-double-couple-mechanisms">6.1 All double-couple mechanisms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dip-slip-mechanisms">6.2 Dip-slip mechanisms</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-dip-slip-klein-bottle-in-coordinates">7. The dip-slip Klein bottle in coordinates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-classes-say-and-what-they-do-not">8. What the classes say, and what they do not</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2022-2026, the steenroder authors.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

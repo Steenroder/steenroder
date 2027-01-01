@@ -30,6 +30,11 @@ Sq^k is computed on cocycle representatives with the cup-i formulas of
 Medina-Mardones (2023): for a cocycle given as a set of simplices, each pair
 of simplices whose union has the right size contributes that union when an
 index-parity condition holds.
+The pairs are enumerated in one of two ways, chosen for every dimension by
+an estimate of the work: by a loop over the pairs of simplices of each
+cocycle, or by a loop over the simplices of the target dimension and the
+pairs of faces of each (`Sq_loop` in `Steenrod_sq.h`). Both give the same
+result.
 
 ## 2. Where the code lives
 
